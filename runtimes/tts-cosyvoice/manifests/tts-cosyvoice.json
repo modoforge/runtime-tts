@@ -1,0 +1,463 @@
+{
+  "clone_modes": [
+    "reference-zero-shot"
+  ],
+  "default_model": "iic/CosyVoice2-0.5B",
+  "default_sample_rate": 24000,
+  "design_modes": [],
+  "kind": "tts",
+  "model_families": [
+    "cosyvoice.instruct2",
+    "cosyvoice.sft",
+    "cosyvoice.cross_lingual",
+    "cosyvoice.instruct"
+  ],
+  "provider": "cosyvoice",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "zero_shot",
+        "cross_lingual",
+        "instruct2",
+        "streaming"
+      ],
+      "default_language": "auto",
+      "id": "iic/CosyVoice2-0.5B",
+      "license": "Apache-2.0",
+      "model_family": "cosyvoice.instruct2",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "zero_shot_voice_cloning",
+        "cross_lingual_impersonation",
+        "reference_audio_privacy",
+        "instruct_style_control"
+      ],
+      "source": "https://www.modelscope.cn/models/iic/CosyVoice2-0.5B",
+      "status": "validated",
+      "supported_chinese_dialects": [
+        "yue",
+        "nan",
+        "sc",
+        "dongbei",
+        "shan3xi",
+        "shan1xi",
+        "wuu",
+        "tianjin",
+        "shandong",
+        "ningxia",
+        "gansu"
+      ],
+      "supported_languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "ru"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "voice_design",
+        "style_control",
+        "streaming_generation",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "sft_voice"
+      ],
+      "default_language": "auto",
+      "id": "iic/CosyVoice-300M-SFT",
+      "license": "Apache-2.0",
+      "model_family": "cosyvoice.sft",
+      "preset_voice_details": [
+        {
+          "description": "Clear female Mandarin preset with a balanced, natural tone.",
+          "gender": "female",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "education",
+            "assistant"
+          ],
+          "speaker": "中文女"
+        },
+        {
+          "description": "Steady male Mandarin preset with a clean midrange.",
+          "gender": "male",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "news reading",
+            "documentary",
+            "dialogue"
+          ],
+          "speaker": "中文男"
+        },
+        {
+          "description": "Natural Japanese male preset with calm delivery.",
+          "gender": "male",
+          "native_language": "Japanese",
+          "recommended_scenarios": [
+            "Japanese localisation",
+            "tutorial",
+            "dialogue"
+          ],
+          "speaker": "日语男"
+        },
+        {
+          "description": "Female Cantonese preset suitable for Cantonese text.",
+          "gender": "female",
+          "native_language": "Chinese (Cantonese)",
+          "recommended_scenarios": [
+            "Cantonese localisation",
+            "regional dialogue"
+          ],
+          "speaker": "粤语女"
+        },
+        {
+          "description": "Bright female English preset with a neutral presentation style.",
+          "gender": "female",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "English narration",
+            "product demo",
+            "e-learning"
+          ],
+          "speaker": "英文女"
+        },
+        {
+          "description": "Clear male English preset with a direct, informative tone.",
+          "gender": "male",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "explainer",
+            "training",
+            "corporate narration"
+          ],
+          "speaker": "英文男"
+        },
+        {
+          "description": "Warm female Korean preset with smooth phrasing.",
+          "gender": "female",
+          "native_language": "Korean",
+          "recommended_scenarios": [
+            "Korean localisation",
+            "drama dialogue",
+            "assistant"
+          ],
+          "speaker": "韩语女"
+        }
+      ],
+      "preset_voices": [
+        "中文女",
+        "中文男",
+        "日语男",
+        "粤语女",
+        "英文女",
+        "英文男",
+        "韩语女"
+      ],
+      "risk_level": "medium",
+      "risk_notes": [
+        "preset_voice_identity",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://www.modelscope.cn/models/iic/CosyVoice-300M-SFT",
+      "status": "validated",
+      "supported_languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "yue"
+      ],
+      "tts_capabilities": [
+        "preset_voice",
+        "style_control",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "zero_shot",
+        "cross_lingual",
+        "voice_convert",
+        "streaming"
+      ],
+      "default_language": "auto",
+      "id": "iic/CosyVoice-300M",
+      "license": "Apache-2.0",
+      "model_family": "cosyvoice.cross_lingual",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "zero_shot_voice_cloning",
+        "voice_conversion",
+        "cross_lingual_impersonation",
+        "reference_audio_privacy"
+      ],
+      "source": "https://www.modelscope.cn/models/iic/CosyVoice-300M",
+      "status": "validated",
+      "supported_languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "yue"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "streaming_generation",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "sft_voice",
+        "instruct"
+      ],
+      "default_language": "auto",
+      "id": "iic/CosyVoice-300M-Instruct",
+      "license": "Apache-2.0",
+      "model_family": "cosyvoice.instruct",
+      "preset_voice_details": [
+        {
+          "description": "Clear female Mandarin preset with a balanced, natural tone.",
+          "gender": "female",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "education",
+            "assistant"
+          ],
+          "speaker": "中文女"
+        },
+        {
+          "description": "Steady male Mandarin preset with a clean midrange.",
+          "gender": "male",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "news reading",
+            "documentary",
+            "dialogue"
+          ],
+          "speaker": "中文男"
+        },
+        {
+          "description": "Natural Japanese male preset with calm delivery.",
+          "gender": "male",
+          "native_language": "Japanese",
+          "recommended_scenarios": [
+            "Japanese localisation",
+            "tutorial",
+            "dialogue"
+          ],
+          "speaker": "日语男"
+        },
+        {
+          "description": "Female Cantonese preset suitable for Cantonese text.",
+          "gender": "female",
+          "native_language": "Chinese (Cantonese)",
+          "recommended_scenarios": [
+            "Cantonese localisation",
+            "regional dialogue"
+          ],
+          "speaker": "粤语女"
+        },
+        {
+          "description": "Bright female English preset with a neutral presentation style.",
+          "gender": "female",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "English narration",
+            "product demo",
+            "e-learning"
+          ],
+          "speaker": "英文女"
+        },
+        {
+          "description": "Clear male English preset with a direct, informative tone.",
+          "gender": "male",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "explainer",
+            "training",
+            "corporate narration"
+          ],
+          "speaker": "英文男"
+        },
+        {
+          "description": "Warm female Korean preset with smooth phrasing.",
+          "gender": "female",
+          "native_language": "Korean",
+          "recommended_scenarios": [
+            "Korean localisation",
+            "drama dialogue",
+            "assistant"
+          ],
+          "speaker": "韩语女"
+        }
+      ],
+      "preset_voices": [
+        "中文女",
+        "中文男",
+        "日语男",
+        "粤语女",
+        "英文女",
+        "英文男",
+        "韩语女"
+      ],
+      "risk_level": "medium",
+      "risk_notes": [
+        "preset_voice_identity",
+        "instruction_style_control",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://www.modelscope.cn/models/iic/CosyVoice-300M-Instruct",
+      "status": "validated",
+      "supported_languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "yue"
+      ],
+      "tts_capabilities": [
+        "preset_voice",
+        "voice_design",
+        "style_control",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "zero_shot",
+        "cross_lingual",
+        "instruct2",
+        "streaming"
+      ],
+      "default_language": "auto",
+      "id": "FunAudioLLM/CosyVoice2-0.5B",
+      "license": "Apache-2.0",
+      "model_family": "cosyvoice.instruct2",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "zero_shot_voice_cloning",
+        "cross_lingual_impersonation",
+        "reference_audio_privacy",
+        "instruct_style_control"
+      ],
+      "source": "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B",
+      "status": "validated",
+      "supported_chinese_dialects": [
+        "yue",
+        "nan",
+        "sc",
+        "dongbei",
+        "shan3xi",
+        "shan1xi",
+        "wuu",
+        "tianjin",
+        "shandong",
+        "ningxia",
+        "gansu"
+      ],
+      "supported_languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "ru"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "voice_design",
+        "style_control",
+        "streaming_generation",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "zero_shot",
+        "cross_lingual",
+        "instruct2",
+        "streaming"
+      ],
+      "default_language": "auto",
+      "id": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "license": "Apache-2.0",
+      "model_family": "cosyvoice.instruct2",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "zero_shot_voice_cloning",
+        "cross_lingual_impersonation",
+        "reference_audio_privacy",
+        "instruct_style_control"
+      ],
+      "source": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "status": "validated",
+      "supported_chinese_dialects": [
+        "yue",
+        "nan",
+        "sc",
+        "dongbei",
+        "shan3xi",
+        "shan1xi",
+        "wuu",
+        "tianjin",
+        "shandong",
+        "ningxia",
+        "gansu"
+      ],
+      "supported_languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "ru"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "voice_design",
+        "style_control",
+        "streaming_generation",
+        "generation_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "preset_voice",
+    "voice_design",
+    "style_control",
+    "generation_control",
+    "streaming_generation"
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "clone_modes": [
+    "freeze-file"
+  ],
+  "default_model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "default_sample_rate": 24000,
+  "default_voice": "Vivian",
+  "design_modes": [
+    "instruction-zero-shot"
+  ],
+  "kind": "tts",
+  "model_families": [
+    "qwen.custom_voice",
+    "qwen.base",
+    "qwen.voice_design"
+  ],
+  "provider": "qwen",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "custom_voice",
+        "instructions",
+        "streaming_model"
+      ],
+      "default_language": "Auto",
+      "id": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "license": "Apache-2.0",
+      "model_family": "qwen.custom_voice",
+      "preset_voice_details": [
+        {
+          "description": "Bright, slightly edgy young female voice.",
+          "gender": "female",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "youthful narration",
+            "short-form video",
+            "energetic dialogue"
+          ],
+          "speaker": "Vivian"
+        },
+        {
+          "description": "Warm, gentle young female voice.",
+          "gender": "female",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "audiobook narration",
+            "education",
+            "customer-facing assistant"
+          ],
+          "speaker": "Serena"
+        },
+        {
+          "description": "Seasoned male voice with a low, mellow timbre.",
+          "gender": "male",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "documentary",
+            "historical narration",
+            "authoritative commentary"
+          ],
+          "speaker": "Uncle_Fu"
+        },
+        {
+          "description": "Youthful Beijing male voice with a clear, natural timbre.",
+          "gender": "male",
+          "native_language": "Chinese (Beijing Dialect)",
+          "recommended_scenarios": [
+            "localised dialogue",
+            "urban lifestyle content",
+            "casual narration"
+          ],
+          "speaker": "Dylan"
+        },
+        {
+          "description": "Lively Chengdu male voice with a slightly husky brightness.",
+          "gender": "male",
+          "native_language": "Chinese (Sichuan Dialect)",
+          "recommended_scenarios": [
+            "regional dialogue",
+            "comedy",
+            "character voice-over"
+          ],
+          "speaker": "Eric"
+        },
+        {
+          "description": "Dynamic male voice with strong rhythmic drive.",
+          "gender": "male",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "sports commentary",
+            "trailers",
+            "high-energy narration"
+          ],
+          "speaker": "Ryan"
+        },
+        {
+          "description": "Sunny American male voice with a clear midrange.",
+          "gender": "male",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "product demo",
+            "podcast intro",
+            "friendly assistant"
+          ],
+          "speaker": "Aiden"
+        },
+        {
+          "description": "Playful Japanese female voice with a light, nimble timbre.",
+          "gender": "female",
+          "native_language": "Japanese",
+          "recommended_scenarios": [
+            "anime-style dialogue",
+            "games",
+            "light entertainment"
+          ],
+          "speaker": "Ono_Anna"
+        },
+        {
+          "description": "Warm Korean female voice with rich emotion.",
+          "gender": "female",
+          "native_language": "Korean",
+          "recommended_scenarios": [
+            "drama dialogue",
+            "emotional narration",
+            "Korean localisation"
+          ],
+          "speaker": "Sohee"
+        }
+      ],
+      "preset_voices": [
+        "Vivian",
+        "Serena",
+        "Uncle_Fu",
+        "Dylan",
+        "Eric",
+        "Ryan",
+        "Aiden",
+        "Ono_Anna",
+        "Sohee"
+      ],
+      "risk_level": "medium",
+      "risk_notes": [
+        "preset_voice_identity",
+        "instruction_style_control",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "status": "validated",
+      "supported_languages": [
+        "Auto",
+        "Chinese",
+        "English",
+        "Japanese",
+        "Korean",
+        "German",
+        "French",
+        "Russian",
+        "Portuguese",
+        "Spanish",
+        "Italian"
+      ],
+      "tts_capabilities": [
+        "preset_voice",
+        "voice_design",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "custom_voice",
+        "instructions",
+        "streaming_model"
+      ],
+      "default_language": "Auto",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "license": "Apache-2.0",
+      "model_family": "qwen.custom_voice",
+      "preset_voice_details": [
+        {
+          "description": "Bright, slightly edgy young female voice.",
+          "gender": "female",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "youthful narration",
+            "short-form video",
+            "energetic dialogue"
+          ],
+          "speaker": "Vivian"
+        },
+        {
+          "description": "Warm, gentle young female voice.",
+          "gender": "female",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "audiobook narration",
+            "education",
+            "customer-facing assistant"
+          ],
+          "speaker": "Serena"
+        },
+        {
+          "description": "Seasoned male voice with a low, mellow timbre.",
+          "gender": "male",
+          "native_language": "Chinese",
+          "recommended_scenarios": [
+            "documentary",
+            "historical narration",
+            "authoritative commentary"
+          ],
+          "speaker": "Uncle_Fu"
+        },
+        {
+          "description": "Youthful Beijing male voice with a clear, natural timbre.",
+          "gender": "male",
+          "native_language": "Chinese (Beijing Dialect)",
+          "recommended_scenarios": [
+            "localised dialogue",
+            "urban lifestyle content",
+            "casual narration"
+          ],
+          "speaker": "Dylan"
+        },
+        {
+          "description": "Lively Chengdu male voice with a slightly husky brightness.",
+          "gender": "male",
+          "native_language": "Chinese (Sichuan Dialect)",
+          "recommended_scenarios": [
+            "regional dialogue",
+            "comedy",
+            "character voice-over"
+          ],
+          "speaker": "Eric"
+        },
+        {
+          "description": "Dynamic male voice with strong rhythmic drive.",
+          "gender": "male",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "sports commentary",
+            "trailers",
+            "high-energy narration"
+          ],
+          "speaker": "Ryan"
+        },
+        {
+          "description": "Sunny American male voice with a clear midrange.",
+          "gender": "male",
+          "native_language": "English",
+          "recommended_scenarios": [
+            "product demo",
+            "podcast intro",
+            "friendly assistant"
+          ],
+          "speaker": "Aiden"
+        },
+        {
+          "description": "Playful Japanese female voice with a light, nimble timbre.",
+          "gender": "female",
+          "native_language": "Japanese",
+          "recommended_scenarios": [
+            "anime-style dialogue",
+            "games",
+            "light entertainment"
+          ],
+          "speaker": "Ono_Anna"
+        },
+        {
+          "description": "Warm Korean female voice with rich emotion.",
+          "gender": "female",
+          "native_language": "Korean",
+          "recommended_scenarios": [
+            "drama dialogue",
+            "emotional narration",
+            "Korean localisation"
+          ],
+          "speaker": "Sohee"
+        }
+      ],
+      "preset_voices": [
+        "Vivian",
+        "Serena",
+        "Uncle_Fu",
+        "Dylan",
+        "Eric",
+        "Ryan",
+        "Aiden",
+        "Ono_Anna",
+        "Sohee"
+      ],
+      "risk_level": "medium",
+      "risk_notes": [
+        "preset_voice_identity",
+        "instruction_style_control",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "status": "validated",
+      "supported_languages": [
+        "Auto",
+        "Chinese",
+        "English",
+        "Japanese",
+        "Korean",
+        "German",
+        "French",
+        "Russian",
+        "Portuguese",
+        "Spanish",
+        "Italian"
+      ],
+      "tts_capabilities": [
+        "preset_voice",
+        "voice_design",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_clone",
+        "streaming_model"
+      ],
+      "default_language": "Auto",
+      "id": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "license": "Apache-2.0",
+      "model_family": "qwen.base",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "voice_impersonation",
+        "reference_audio_privacy",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "status": "validated",
+      "supported_languages": [
+        "Auto",
+        "Chinese",
+        "English",
+        "Japanese",
+        "Korean",
+        "German",
+        "French",
+        "Russian",
+        "Portuguese",
+        "Spanish",
+        "Italian"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "frozen_voice",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_clone",
+        "streaming_model"
+      ],
+      "default_language": "Auto",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "model_family": "qwen.base",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "voice_impersonation",
+        "reference_audio_privacy",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "status": "validated",
+      "supported_languages": [
+        "Auto",
+        "Chinese",
+        "English",
+        "Japanese",
+        "Korean",
+        "German",
+        "French",
+        "Russian",
+        "Portuguese",
+        "Spanish",
+        "Italian"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "frozen_voice",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_design",
+        "instructions",
+        "streaming_model"
+      ],
+      "default_language": "Auto",
+      "id": "Qwen/Qwen3-TTS-12Hz-0.6B-VoiceDesign",
+      "license": "Apache-2.0",
+      "model_family": "qwen.voice_design",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "medium",
+      "risk_notes": [
+        "description_based_voice_design",
+        "instruction_style_control",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-VoiceDesign",
+      "status": "validated",
+      "supported_languages": [
+        "Auto",
+        "Chinese",
+        "English",
+        "Japanese",
+        "Korean",
+        "German",
+        "French",
+        "Russian",
+        "Portuguese",
+        "Spanish",
+        "Italian"
+      ],
+      "tts_capabilities": [
+        "voice_design",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_design",
+        "instructions",
+        "streaming_model"
+      ],
+      "default_language": "Auto",
+      "id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "license": "Apache-2.0",
+      "model_family": "qwen.voice_design",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "medium",
+      "risk_notes": [
+        "description_based_voice_design",
+        "instruction_style_control",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "status": "validated",
+      "supported_languages": [
+        "Auto",
+        "Chinese",
+        "English",
+        "Japanese",
+        "Korean",
+        "German",
+        "French",
+        "Russian",
+        "Portuguese",
+        "Spanish",
+        "Italian"
+      ],
+      "tts_capabilities": [
+        "voice_design",
+        "generation_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "frozen_voice",
+    "preset_voice",
+    "voice_design",
+    "generation_control"
+  ]
+}

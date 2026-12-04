@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modoforge-tts-kokoro-runtime"
+version = "0.1.0"
+description = "Standalone Kokoro-82M native TTS runtime for ModoForge"
+requires-python = ">=3.10,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ModoForge" }]
+dependencies = [
+    "anyio>=4.4",
+    "espeakng-loader>=0.2.4,<1",
+    "fastapi>=0.115",
+    "huggingface-hub>=0.23",
+    "kokoro>=0.9.4,<1",
+    "misaki[en,zh]>=0.9.4,<1",
+    "numpy>=1.24",
+    "pydantic>=2.8",
+    "setuptools<81",
+    "soundfile>=0.12",
+    "uvicorn[standard]>=0.30",
+]
+
+# Native Kokoro uses PyTorch plus the upstream KPipeline/KModel API. The
+# install script pre-installs the matching torch wheel for each profile.
+
+[project.scripts]
+modoforge-tts-kokoro-runtime = "modoforge_tts_kokoro_runtime.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/modoforge_tts_kokoro_runtime",
+    "src/modoforge_runtime_protocol",
+    "src/modoforge_runtime_common",
+    "src/modoforge_runtime_server_common",
+]

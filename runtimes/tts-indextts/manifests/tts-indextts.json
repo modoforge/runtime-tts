@@ -1,0 +1,90 @@
+{
+  "clone_modes": [
+    "reference-zero-shot"
+  ],
+  "default_model": "IndexTeam/IndexTTS-1.5",
+  "default_sample_rate": 24000,
+  "design_modes": [],
+  "kind": "tts",
+  "model_families": [
+    "indextts.v1",
+    "indextts.v2"
+  ],
+  "provider": "indextts",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "voice_clone",
+        "zero_shot",
+        "cpu_fallback"
+      ],
+      "default_language": "zh",
+      "id": "IndexTeam/IndexTTS-1.5",
+      "license": "Apache-2.0",
+      "model_family": "indextts.v1",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "zh_voice_identity_similarity",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/IndexTeam/IndexTTS-1.5",
+      "status": "validated",
+      "supported_languages": [
+        "zh"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "generation_control",
+        "provider_other"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_clone",
+        "zero_shot",
+        "emotion_control",
+        "duration_control",
+        "cpu_fallback"
+      ],
+      "default_language": "zh",
+      "id": "IndexTeam/IndexTTS-2",
+      "license": "restricted",
+      "model_family": "indextts.v2",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "restricted_license_commercial_review_required",
+        "voice_cloning_consent_required",
+        "emotion_control",
+        "duration_control",
+        "downstream_distribution_obligations"
+      ],
+      "source": "https://huggingface.co/IndexTeam/IndexTTS-2/blob/main/LICENSE.txt",
+      "status": "validated",
+      "supported_languages": [
+        "zh",
+        "en"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "emotion",
+        "generation_control",
+        "audio_boundary_control",
+        "provider_other"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "emotion",
+    "generation_control",
+    "audio_boundary_control",
+    "provider_other"
+  ]
+}

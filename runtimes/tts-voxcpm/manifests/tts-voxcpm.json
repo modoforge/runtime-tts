@@ -1,0 +1,168 @@
+{
+  "clone_modes": [
+    "reference-zero-shot"
+  ],
+  "default_model": "openbmb/VoxCPM2",
+  "default_sample_rate": 48000,
+  "design_modes": [
+    "instruction-zero-shot"
+  ],
+  "kind": "tts",
+  "model_families": [
+    "voxcpm.v2",
+    "voxcpm.legacy"
+  ],
+  "provider": "voxcpm",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "voice_clone",
+        "voice_design",
+        "instructions",
+        "multilingual",
+        "streaming_model"
+      ],
+      "default_language": "Auto",
+      "id": "openbmb/VoxCPM2",
+      "language_support_notes": "VoxCPM infers language from raw text; use language as an upper-layer hint rather than a model input.",
+      "license": "Apache-2.0",
+      "model_family": "voxcpm.v2",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "voice_impersonation",
+        "reference_audio_privacy",
+        "instruction_style_control",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "status": "validated",
+      "supported_chinese_dialects": [
+        "Sichuanese",
+        "Cantonese",
+        "Wu",
+        "Northeastern Mandarin",
+        "Henan",
+        "Shaanxi",
+        "Shandong",
+        "Tianjin",
+        "Hokkien"
+      ],
+      "supported_languages": [
+        "Auto",
+        "Arabic",
+        "Burmese",
+        "Chinese",
+        "Danish",
+        "Dutch",
+        "English",
+        "Finnish",
+        "French",
+        "German",
+        "Greek",
+        "Hebrew",
+        "Hindi",
+        "Indonesian",
+        "Italian",
+        "Japanese",
+        "Khmer",
+        "Korean",
+        "Lao",
+        "Malay",
+        "Norwegian",
+        "Polish",
+        "Portuguese",
+        "Russian",
+        "Spanish",
+        "Swahili",
+        "Swedish",
+        "Tagalog",
+        "Thai",
+        "Turkish",
+        "Vietnamese",
+        "Cantonese",
+        "Sichuanese",
+        "Wu",
+        "Northeastern Mandarin",
+        "Henan",
+        "Shaanxi",
+        "Shandong",
+        "Tianjin",
+        "Hokkien"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "voice_design",
+        "style_control",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_clone"
+      ],
+      "default_language": "Auto",
+      "id": "openbmb/VoxCPM1.5",
+      "license": "Apache-2.0",
+      "model_family": "voxcpm.legacy",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "voice_impersonation",
+        "reference_audio_privacy",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/openbmb/VoxCPM1.5",
+      "status": "validated",
+      "supported_languages": [
+        "Chinese",
+        "English"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_clone"
+      ],
+      "default_language": "Auto",
+      "id": "openbmb/VoxCPM-0.5B",
+      "license": "Apache-2.0",
+      "model_family": "voxcpm.legacy",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "voice_impersonation",
+        "reference_audio_privacy",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/openbmb/VoxCPM-0.5B",
+      "status": "validated",
+      "supported_languages": [
+        "Chinese",
+        "English"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "generation_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "voice_design",
+    "style_control",
+    "generation_control"
+  ]
+}

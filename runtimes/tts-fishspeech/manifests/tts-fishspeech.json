@@ -1,0 +1,140 @@
+{
+  "clone_modes": [
+    "reference-zero-shot"
+  ],
+  "default_model": "fishaudio/openaudio-s1-mini",
+  "default_sample_rate": 44100,
+  "design_modes": [],
+  "kind": "tts",
+  "model_families": [],
+  "provider": "fishspeech",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning",
+        "multilingual",
+        "reference_voice_library"
+      ],
+      "default_language": "en",
+      "id": "fishaudio/openaudio-s1-mini",
+      "license": "CC-BY-NC-SA-4.0",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "non_commercial_share_alike_license",
+        "voice_cloning_consent_required",
+        "reference_voice_library_governance",
+        "dmca_and_local_law_conditions"
+      ],
+      "source": "https://huggingface.co/fishaudio/openaudio-s1-mini",
+      "status": "validated",
+      "supported_languages": [
+        "en",
+        "zh",
+        "ja",
+        "de",
+        "fr",
+        "es",
+        "ko",
+        "ar",
+        "ru",
+        "nl",
+        "it",
+        "pl",
+        "pt"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning",
+        "multilingual"
+      ],
+      "default_language": "en",
+      "id": "fishaudio/fish-speech-1.5",
+      "license": "CC-BY-NC-SA-4.0",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "non_commercial_share_alike_license",
+        "voice_cloning_consent_required",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/fishaudio/fish-speech-1.5",
+      "status": "validated",
+      "supported_languages": [
+        "en",
+        "zh",
+        "ja",
+        "de",
+        "fr",
+        "es",
+        "ko",
+        "ar",
+        "ru",
+        "nl",
+        "it",
+        "pl",
+        "pt"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning",
+        "multilingual"
+      ],
+      "default_language": "en",
+      "id": "fishaudio/s1-mini",
+      "license": "CC-BY-NC-SA-4.0",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "non_commercial_share_alike_license",
+        "voice_cloning_consent_required",
+        "dmca_and_local_law_conditions"
+      ],
+      "source": "https://huggingface.co/fishaudio/s1-mini",
+      "status": "validated",
+      "supported_languages": [
+        "en",
+        "zh",
+        "ja",
+        "de",
+        "fr",
+        "es",
+        "ko",
+        "ar",
+        "ru",
+        "nl",
+        "it",
+        "pl",
+        "pt"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "generation_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "style_control",
+    "generation_control"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "clone_modes": [
+    "reference-zero-shot"
+  ],
+  "default_model": "F5TTS_v1_Base",
+  "default_sample_rate": 24000,
+  "design_modes": [],
+  "kind": "tts",
+  "model_families": [],
+  "provider": "f5-tts",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning",
+        "cross_lingual_clone"
+      ],
+      "default_language": "en",
+      "id": "F5TTS_v1_Base",
+      "language_support_notes": "Default checkpoints are Emilia ZH-EN based. Cross-lingual generation can work with reference conditioning or custom fine-tunes; upstream F5-TTS does not expose a language argument for inference.",
+      "license": "CC-BY-NC-4.0",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "non_commercial_license",
+        "voice_cloning_consent_required",
+        "cross_lingual_clone",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/SWivid/F5-TTS",
+      "status": "validated",
+      "supported_languages": [
+        "en",
+        "zh"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "generation_control",
+        "audio_boundary_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning"
+      ],
+      "default_language": "en",
+      "id": "F5TTS_Base",
+      "language_support_notes": "Default checkpoints are Emilia ZH-EN based. Cross-lingual generation can work with reference conditioning or custom fine-tunes; upstream F5-TTS does not expose a language argument for inference.",
+      "license": "CC-BY-NC-4.0",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "non_commercial_license",
+        "voice_cloning_consent_required",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/SWivid/F5-TTS",
+      "status": "validated",
+      "supported_languages": [
+        "en",
+        "zh"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "generation_control",
+        "audio_boundary_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning"
+      ],
+      "default_language": "en",
+      "id": "E2TTS_Base",
+      "language_support_notes": "Default checkpoints are Emilia ZH-EN based. Cross-lingual generation can work with reference conditioning or custom fine-tunes; upstream F5-TTS does not expose a language argument for inference.",
+      "license": "CC-BY-NC-4.0",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "non_commercial_license",
+        "voice_cloning_consent_required",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/SWivid/F5-TTS",
+      "status": "validated",
+      "supported_languages": [
+        "en",
+        "zh"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "generation_control",
+        "audio_boundary_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "style_control",
+    "generation_control",
+    "audio_boundary_control"
+  ]
+}

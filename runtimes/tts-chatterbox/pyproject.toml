@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modoforge-tts-chatterbox-runtime"
+version = "0.1.0"
+description = "Standalone Chatterbox TTS runtime for ModoForge"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "ModoForge" }]
+dependencies = [
+    "anyio>=4.4",
+    "chatterbox-tts==0.1.7",
+    "fastapi>=0.115",
+    "huggingface-hub>=0.23",
+    "numpy>=1.24",
+    "pydantic>=2.8",
+    "soundfile>=0.12",
+    "uvicorn[standard]>=0.30",
+]
+
+# Chatterbox pins its ML stack upstream. The install script preinstalls
+# profile-specific torch wheels before resolving the runtime package.
+# CUDA wheels are selected at install time by the install script via the
+# PyTorch extra-index URL.
+[project.scripts]
+modoforge-tts-chatterbox-runtime = "modoforge_tts_chatterbox_runtime.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/modoforge_tts_chatterbox_runtime",
+    "src/modoforge_runtime_protocol",
+    "src/modoforge_runtime_common",
+    "src/modoforge_runtime_server_common",
+]

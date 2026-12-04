@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modoforge-tts-qwen-runtime"
+version = "0.1.0"
+description = "Standalone local Qwen3-TTS runtime for ModoForge"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ModoForge" }]
+dependencies = [
+    "anyio>=4.4",
+    "fastapi>=0.115",
+    "huggingface-hub>=0.36",
+    "pydantic>=2.8",
+    "qwen-tts>=0.1.1,<0.2",
+    "soundfile>=0.12",
+    "torch>=2.6",
+    "torchaudio>=2.6",
+    "uvicorn[standard]>=0.30",
+]
+
+# Tracks QwenLM/Qwen3-TTS via the latest PyPI package available during the
+# 2026-05 audit. qwen-tts 0.1.1 declares transformers==4.57.3,
+# accelerate==1.12.0, gradio, librosa, torchaudio, soundfile, sox,
+# onnxruntime, and einops; install scripts inject the platform-specific
+# PyTorch wheel index first so CPU/CUDA profiles resolve the correct wheels.
+[project.scripts]
+modoforge-tts-qwen-runtime = "modoforge_tts_qwen_runtime.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/modoforge_tts_qwen_runtime",
+    "src/modoforge_runtime_protocol",
+    "src/modoforge_runtime_common",
+    "src/modoforge_runtime_server_common",
+]

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modoforge-tts-voxcpm-runtime"
+version = "0.1.0"
+description = "Standalone local VoxCPM runtime for ModoForge"
+requires-python = ">=3.10,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ModoForge" }]
+dependencies = [
+    "anyio>=4.4",
+    "fastapi>=0.115",
+    "huggingface-hub>=0.36",
+    "modelscope>=1.22.0",
+    "pydantic>=2.8",
+    "soundfile>=0.12",
+    "torch>=2.5",
+    "torchaudio>=2.5",
+    "uvicorn[standard]>=0.30",
+    "voxcpm>=2.0.3,<3",
+]
+
+# VoxCPM is published on PyPI and declares torch>=2.5, torchaudio>=2.5,
+# torchcodec, transformers, funasr, librosa, soundfile and the rest of the
+# local inference stack. Install scripts inject the platform-specific PyTorch
+# wheel index first so CPU/CUDA profiles resolve the intended wheels.
+[project.scripts]
+modoforge-tts-voxcpm-runtime = "modoforge_tts_voxcpm_runtime.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/modoforge_tts_voxcpm_runtime",
+    "src/modoforge_runtime_protocol",
+    "src/modoforge_runtime_common",
+    "src/modoforge_runtime_server_common",
+]

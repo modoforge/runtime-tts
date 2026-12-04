@@ -1,0 +1,62 @@
+{
+  "clone_modes": [
+    "reference-zero-shot"
+  ],
+  "default_model": "gpt-sovits-v4",
+  "default_sample_rate": 48000,
+  "design_modes": [],
+  "kind": "tts",
+  "model_families": [],
+  "provider": "gpt-sovits",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning"
+      ],
+      "default_language": "auto",
+      "id": "gpt-sovits-v4",
+      "language_aliases": [
+        "all_zh",
+        "all_ja",
+        "all_ko",
+        "all_yue"
+      ],
+      "language_modes": [
+        "auto",
+        "auto_yue"
+      ],
+      "license": "MIT",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "few_shot_training_data_rights",
+        "cross_lingual_impersonation",
+        "reference_audio_privacy"
+      ],
+      "source": "https://github.com/RVC-Boss/GPT-SoVITS",
+      "status": "validated",
+      "supported_languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "yue"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "style_control",
+        "generation_control",
+        "audio_boundary_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "style_control",
+    "generation_control",
+    "audio_boundary_control"
+  ]
+}

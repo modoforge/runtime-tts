@@ -1,0 +1,2509 @@
+{
+  "clone_modes": [],
+  "default_model": "hexgrad/Kokoro-82M",
+  "default_sample_rate": 24000,
+  "design_modes": [
+    "voice",
+    "blend",
+    "freeze-file"
+  ],
+  "kind": "tts",
+  "model_families": [
+    "kokoro.82m"
+  ],
+  "provider": "kokoro",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "voice_preset",
+        "voice_blend",
+        "cpu_fallback"
+      ],
+      "default_language": "en-us",
+      "id": "hexgrad/Kokoro-82M",
+      "license": "Apache-2.0",
+      "model_family": "kokoro.82m",
+      "preset_voice_details": [
+        {
+          "description": "flagship warm female preset from the Kokoro v1.0 native voice set; overall grade A.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "A",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_heart",
+          "target_quality": null,
+          "training_duration": null
+        },
+        {
+          "description": "Alloy American English female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_alloy",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Aoede American English female preset from the Kokoro v1.0 native voice set; target quality B; training duration H hours; overall grade C+.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "C+",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_aoede",
+          "target_quality": "B",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "expressive, bright female preset from the Kokoro v1.0 native voice set; target quality A; training duration HH hours; overall grade A-.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "A-",
+          "recommended_scenarios": [
+            "audiobook",
+            "character dialogue",
+            "marketing"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_bella",
+          "target_quality": "A",
+          "training_duration": "HH hours"
+        },
+        {
+          "description": "Jessica American English female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_jessica",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Kore American English female preset from the Kokoro v1.0 native voice set; target quality B; training duration H hours; overall grade C+.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "C+",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_kore",
+          "target_quality": "B",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "clear, intimate female preset from the Kokoro v1.0 native voice set; target quality B; training duration HH hours; overall grade B-.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "B-",
+          "recommended_scenarios": [
+            "podcast",
+            "storytelling",
+            "assistant"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_nicole",
+          "target_quality": "B",
+          "training_duration": "HH hours"
+        },
+        {
+          "description": "Nova American English female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_nova",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "River American English female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_river",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Sarah American English female preset from the Kokoro v1.0 native voice set; target quality B; training duration H hours; overall grade C+.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "C+",
+          "recommended_scenarios": [
+            "training",
+            "explainer",
+            "subtitle preview"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_sarah",
+          "target_quality": "B",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "Sky American English female preset from the Kokoro v1.0 native voice set; target quality B; training duration M minutes; overall grade C-.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "overall_grade": "C-",
+          "recommended_scenarios": [
+            "short video",
+            "casual narration"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "af_sky",
+          "target_quality": "B",
+          "training_duration": "M minutes"
+        },
+        {
+          "description": "Adam American English male preset from the Kokoro v1.0 native voice set; target quality D; training duration H hours; overall grade F+.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "F+",
+          "recommended_scenarios": [
+            "documentary",
+            "announcer",
+            "technical narration"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_adam",
+          "target_quality": "D",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "Echo American English male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_echo",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Eric American English male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_eric",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Fenrir American English male preset from the Kokoro v1.0 native voice set; target quality B; training duration H hours; overall grade C+.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "C+",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_fenrir",
+          "target_quality": "B",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "Liam American English male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_liam",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Michael American English male preset from the Kokoro v1.0 native voice set; target quality B; training duration H hours; overall grade C+.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "C+",
+          "recommended_scenarios": [
+            "tutorial",
+            "news reading",
+            "assistant"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_michael",
+          "target_quality": "B",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "Onyx American English male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_onyx",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Puck American English male preset from the Kokoro v1.0 native voice set; target quality B; training duration H hours; overall grade C+.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "C+",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_puck",
+          "target_quality": "B",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "Santa American English male preset from the Kokoro v1.0 native voice set; target quality C; training duration M minutes; overall grade D-.",
+          "gender": "male",
+          "native_language": "English (American)",
+          "overall_grade": "D-",
+          "recommended_scenarios": [
+            "English narration",
+            "dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "am_santa",
+          "target_quality": "C",
+          "training_duration": "M minutes"
+        },
+        {
+          "description": "Alice British English female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "English (British)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "British narration",
+            "education",
+            "documentary"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bf_alice",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "polished British female preset from the Kokoro v1.0 native voice set; target quality B; training duration HH hours; overall grade B-.",
+          "gender": "female",
+          "native_language": "English (British)",
+          "overall_grade": "B-",
+          "recommended_scenarios": [
+            "formal narration",
+            "documentary",
+            "education"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bf_emma",
+          "target_quality": "B",
+          "training_duration": "HH hours"
+        },
+        {
+          "description": "soft, refined British female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "English (British)",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "audiobook",
+            "luxury brand",
+            "calm narration"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bf_isabella",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Lily British English female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "English (British)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "British narration",
+            "education",
+            "documentary"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bf_lily",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Daniel British English male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "English (British)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "British narration",
+            "education",
+            "documentary"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bm_daniel",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Fable British English male preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "male",
+          "native_language": "English (British)",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "British narration",
+            "education",
+            "documentary"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bm_fable",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "mature, steady British male preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "male",
+          "native_language": "English (British)",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "documentary",
+            "history",
+            "formal narration"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bm_george",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "clear, conversational British male preset from the Kokoro v1.0 native voice set; target quality C; training duration H hours; overall grade D+.",
+          "gender": "male",
+          "native_language": "English (British)",
+          "overall_grade": "D+",
+          "recommended_scenarios": [
+            "training",
+            "dialogue",
+            "explainer"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "bm_lewis",
+          "target_quality": "C",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "Alpha Japanese female preset from the Kokoro v1.0 native voice set; target quality B; training duration H hours; overall grade C+.",
+          "gender": "female",
+          "native_language": "Japanese",
+          "overall_grade": "C+",
+          "recommended_scenarios": [
+            "Japanese narration",
+            "character dialogue",
+            "multilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "jf_alpha",
+          "target_quality": "B",
+          "training_duration": "H hours"
+        },
+        {
+          "description": "Gongitsune Japanese female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "Japanese",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Japanese narration",
+            "character dialogue",
+            "multilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "jf_gongitsune",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Nezumi Japanese female preset from the Kokoro v1.0 native voice set; target quality B; training duration M minutes; overall grade C-.",
+          "gender": "female",
+          "native_language": "Japanese",
+          "overall_grade": "C-",
+          "recommended_scenarios": [
+            "Japanese narration",
+            "character dialogue",
+            "multilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "jf_nezumi",
+          "target_quality": "B",
+          "training_duration": "M minutes"
+        },
+        {
+          "description": "Tebukuro Japanese female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "Japanese",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Japanese narration",
+            "character dialogue",
+            "multilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "jf_tebukuro",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Kumo Japanese male preset from the Kokoro v1.0 native voice set; target quality B; training duration M minutes; overall grade C-.",
+          "gender": "male",
+          "native_language": "Japanese",
+          "overall_grade": "C-",
+          "recommended_scenarios": [
+            "Japanese narration",
+            "character dialogue",
+            "multilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "jm_kumo",
+          "target_quality": "B",
+          "training_duration": "M minutes"
+        },
+        {
+          "description": "Xiaobei Mandarin Chinese female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zf_xiaobei",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Xiaoni Mandarin Chinese female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zf_xiaoni",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Xiaoxiao Mandarin Chinese female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zf_xiaoxiao",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Xiaoyi Mandarin Chinese female preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zf_xiaoyi",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Yunjian Mandarin Chinese male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zm_yunjian",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Yunxi Mandarin Chinese male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zm_yunxi",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Yunxia Mandarin Chinese male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zm_yunxia",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Yunyang Mandarin Chinese male preset from the Kokoro v1.0 native voice set; target quality C; training duration MM minutes; overall grade D.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "overall_grade": "D",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "zm_yunyang",
+          "target_quality": "C",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Dora Spanish female preset from the Kokoro v1.0 native voice set; ungraded upstream preset.",
+          "gender": "female",
+          "native_language": "Spanish",
+          "overall_grade": null,
+          "recommended_scenarios": [
+            "Spanish narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "ef_dora",
+          "target_quality": null,
+          "training_duration": null
+        },
+        {
+          "description": "Alex Spanish male preset from the Kokoro v1.0 native voice set; ungraded upstream preset.",
+          "gender": "male",
+          "native_language": "Spanish",
+          "overall_grade": null,
+          "recommended_scenarios": [
+            "Spanish narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "em_alex",
+          "target_quality": null,
+          "training_duration": null
+        },
+        {
+          "description": "Santa Spanish male preset from the Kokoro v1.0 native voice set; ungraded upstream preset.",
+          "gender": "male",
+          "native_language": "Spanish",
+          "overall_grade": null,
+          "recommended_scenarios": [
+            "Spanish narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "em_santa",
+          "target_quality": null,
+          "training_duration": null
+        },
+        {
+          "description": "single French female preset based on SIWIS data from the Kokoro v1.0 native voice set; target quality B; training duration <11 hours; overall grade B-.",
+          "gender": "female",
+          "native_language": "French",
+          "overall_grade": "B-",
+          "recommended_scenarios": [
+            "French narration",
+            "localized dialogue",
+            "education"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "ff_siwis",
+          "target_quality": "B",
+          "training_duration": "<11 hours"
+        },
+        {
+          "description": "Alpha Hindi female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "Hindi",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Hindi narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "hf_alpha",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Beta Hindi female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "Hindi",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Hindi narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "hf_beta",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Omega Hindi male preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "male",
+          "native_language": "Hindi",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Hindi narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "hm_omega",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Psi Hindi male preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "male",
+          "native_language": "Hindi",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Hindi narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "hm_psi",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Sara Italian female preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "female",
+          "native_language": "Italian",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Italian narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "if_sara",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Nicola Italian male preset from the Kokoro v1.0 native voice set; target quality B; training duration MM minutes; overall grade C.",
+          "gender": "male",
+          "native_language": "Italian",
+          "overall_grade": "C",
+          "recommended_scenarios": [
+            "Italian narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "im_nicola",
+          "target_quality": "B",
+          "training_duration": "MM minutes"
+        },
+        {
+          "description": "Dora Brazilian Portuguese female preset from the Kokoro v1.0 native voice set; ungraded upstream preset.",
+          "gender": "female",
+          "native_language": "Portuguese (Brazilian)",
+          "overall_grade": null,
+          "recommended_scenarios": [
+            "Brazilian Portuguese narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "pf_dora",
+          "target_quality": null,
+          "training_duration": null
+        },
+        {
+          "description": "Alex Brazilian Portuguese male preset from the Kokoro v1.0 native voice set; ungraded upstream preset.",
+          "gender": "male",
+          "native_language": "Portuguese (Brazilian)",
+          "overall_grade": null,
+          "recommended_scenarios": [
+            "Brazilian Portuguese narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "pm_alex",
+          "target_quality": null,
+          "training_duration": null
+        },
+        {
+          "description": "Santa Brazilian Portuguese male preset from the Kokoro v1.0 native voice set; ungraded upstream preset.",
+          "gender": "male",
+          "native_language": "Portuguese (Brazilian)",
+          "overall_grade": null,
+          "recommended_scenarios": [
+            "Brazilian Portuguese narration",
+            "localized dialogue",
+            "short-form content"
+          ],
+          "source_notes": "Derived from hexgrad/Kokoro-82M VOICES.md when available.",
+          "speaker": "pm_santa",
+          "target_quality": null,
+          "training_duration": null
+        }
+      ],
+      "preset_voices": [
+        "af_heart",
+        "af_alloy",
+        "af_aoede",
+        "af_bella",
+        "af_jessica",
+        "af_kore",
+        "af_nicole",
+        "af_nova",
+        "af_river",
+        "af_sarah",
+        "af_sky",
+        "am_adam",
+        "am_echo",
+        "am_eric",
+        "am_fenrir",
+        "am_liam",
+        "am_michael",
+        "am_onyx",
+        "am_puck",
+        "am_santa",
+        "bf_alice",
+        "bf_emma",
+        "bf_isabella",
+        "bf_lily",
+        "bm_daniel",
+        "bm_fable",
+        "bm_george",
+        "bm_lewis",
+        "jf_alpha",
+        "jf_gongitsune",
+        "jf_nezumi",
+        "jf_tebukuro",
+        "jm_kumo",
+        "zf_xiaobei",
+        "zf_xiaoni",
+        "zf_xiaoxiao",
+        "zf_xiaoyi",
+        "zm_yunjian",
+        "zm_yunxi",
+        "zm_yunxia",
+        "zm_yunyang",
+        "ef_dora",
+        "em_alex",
+        "em_santa",
+        "ff_siwis",
+        "hf_alpha",
+        "hf_beta",
+        "hm_omega",
+        "hm_psi",
+        "if_sara",
+        "im_nicola",
+        "pf_dora",
+        "pm_alex",
+        "pm_santa"
+      ],
+      "risk_level": "low",
+      "risk_notes": [
+        "preset_voice_identity",
+        "voice_blend_style_similarity",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "status": "validated",
+      "supported_languages": [
+        "en-us",
+        "en-gb",
+        "ja",
+        "cmn",
+        "zh",
+        "es",
+        "fr-fr",
+        "hi",
+        "it",
+        "pt-br"
+      ],
+      "tts_capabilities": [
+        "preset_voice",
+        "frozen_voice",
+        "voice_blend",
+        "style_control",
+        "audio_boundary_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_preset",
+        "voice_blend",
+        "zh"
+      ],
+      "default_language": "cmn",
+      "id": "hexgrad/Kokoro-82M-v1.1-zh",
+      "license": "Apache-2.0",
+      "model_family": "kokoro.82m",
+      "preset_voice_details": [
+        {
+          "description": "Maple is an American English female preset from the Kokoro v1.1-zh native set, useful for English lines inside bilingual work.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "recommended_scenarios": [
+            "English narration",
+            "bilingual content",
+            "character dialogue"
+          ],
+          "source_notes": "Derived from the v1.1-zh native voice asset name.",
+          "speaker": "af_maple",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "description": "Sol is an American English female preset from the Kokoro v1.1-zh native set, suited to clear English narration and bilingual previews.",
+          "gender": "female",
+          "native_language": "English (American)",
+          "recommended_scenarios": [
+            "English narration",
+            "bilingual content",
+            "assistant voice"
+          ],
+          "source_notes": "Derived from the v1.1-zh native voice asset name.",
+          "speaker": "af_sol",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "description": "Vale is a mature British English female preset from the Kokoro v1.1-zh native set.",
+          "gender": "female",
+          "native_language": "English (British)",
+          "recommended_scenarios": [
+            "British narration",
+            "mature character",
+            "bilingual content"
+          ],
+          "source_notes": "Derived from the v1.1-zh native voice asset name.",
+          "speaker": "bf_vale",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "001",
+          "description": "Mandarin Chinese female numbered preset 001 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_001",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "002",
+          "description": "Mandarin Chinese female numbered preset 002 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_002",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "003",
+          "description": "Mandarin Chinese female numbered preset 003 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_003",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "004",
+          "description": "Mandarin Chinese female numbered preset 004 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_004",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "005",
+          "description": "Mandarin Chinese female numbered preset 005 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_005",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "006",
+          "description": "Mandarin Chinese female numbered preset 006 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_006",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "007",
+          "description": "Mandarin Chinese female numbered preset 007 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_007",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "008",
+          "description": "Mandarin Chinese female numbered preset 008 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_008",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "017",
+          "description": "Mandarin Chinese female numbered preset 017 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_017",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "018",
+          "description": "Mandarin Chinese female numbered preset 018 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_018",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "019",
+          "description": "Mandarin Chinese female numbered preset 019 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_019",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "021",
+          "description": "Mandarin Chinese female numbered preset 021 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_021",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "022",
+          "description": "Mandarin Chinese female numbered preset 022 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_022",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "023",
+          "description": "Mandarin Chinese female numbered preset 023 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_023",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "024",
+          "description": "Mandarin Chinese female numbered preset 024 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_024",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "026",
+          "description": "Mandarin Chinese female numbered preset 026 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_026",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "027",
+          "description": "Mandarin Chinese female numbered preset 027 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_027",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "028",
+          "description": "Mandarin Chinese female numbered preset 028 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_028",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "032",
+          "description": "Mandarin Chinese female numbered preset 032 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_032",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "036",
+          "description": "Mandarin Chinese female numbered preset 036 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_036",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "038",
+          "description": "Mandarin Chinese female numbered preset 038 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_038",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "039",
+          "description": "Mandarin Chinese female numbered preset 039 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_039",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "040",
+          "description": "Mandarin Chinese female numbered preset 040 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_040",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "042",
+          "description": "Mandarin Chinese female numbered preset 042 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_042",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "043",
+          "description": "Mandarin Chinese female numbered preset 043 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_043",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "044",
+          "description": "Mandarin Chinese female numbered preset 044 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_044",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "046",
+          "description": "Mandarin Chinese female numbered preset 046 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_046",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "047",
+          "description": "Mandarin Chinese female numbered preset 047 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_047",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "048",
+          "description": "Mandarin Chinese female numbered preset 048 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_048",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "049",
+          "description": "Mandarin Chinese female numbered preset 049 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_049",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "051",
+          "description": "Mandarin Chinese female numbered preset 051 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_051",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "059",
+          "description": "Mandarin Chinese female numbered preset 059 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_059",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "060",
+          "description": "Mandarin Chinese female numbered preset 060 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_060",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "067",
+          "description": "Mandarin Chinese female numbered preset 067 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_067",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "070",
+          "description": "Mandarin Chinese female numbered preset 070 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_070",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "071",
+          "description": "Mandarin Chinese female numbered preset 071 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_071",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "072",
+          "description": "Mandarin Chinese female numbered preset 072 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_072",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "073",
+          "description": "Mandarin Chinese female numbered preset 073 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_073",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "074",
+          "description": "Mandarin Chinese female numbered preset 074 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_074",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "075",
+          "description": "Mandarin Chinese female numbered preset 075 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_075",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "076",
+          "description": "Mandarin Chinese female numbered preset 076 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_076",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "077",
+          "description": "Mandarin Chinese female numbered preset 077 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_077",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "078",
+          "description": "Mandarin Chinese female numbered preset 078 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_078",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "079",
+          "description": "Mandarin Chinese female numbered preset 079 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_079",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "083",
+          "description": "Mandarin Chinese female numbered preset 083 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_083",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "084",
+          "description": "Mandarin Chinese female numbered preset 084 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_084",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "085",
+          "description": "Mandarin Chinese female numbered preset 085 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_085",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "086",
+          "description": "Mandarin Chinese female numbered preset 086 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_086",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "087",
+          "description": "Mandarin Chinese female numbered preset 087 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_087",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "088",
+          "description": "Mandarin Chinese female numbered preset 088 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_088",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "090",
+          "description": "Mandarin Chinese female numbered preset 090 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_090",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "092",
+          "description": "Mandarin Chinese female numbered preset 092 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_092",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "093",
+          "description": "Mandarin Chinese female numbered preset 093 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_093",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "094",
+          "description": "Mandarin Chinese female numbered preset 094 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_094",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "099",
+          "description": "Mandarin Chinese female numbered preset 099 from the Kokoro v1.1-zh native voice set.",
+          "gender": "female",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zf_099",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "009",
+          "description": "Mandarin Chinese male numbered preset 009 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_009",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "010",
+          "description": "Mandarin Chinese male numbered preset 010 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_010",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "011",
+          "description": "Mandarin Chinese male numbered preset 011 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_011",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "012",
+          "description": "Mandarin Chinese male numbered preset 012 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_012",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "013",
+          "description": "Mandarin Chinese male numbered preset 013 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_013",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "014",
+          "description": "Mandarin Chinese male numbered preset 014 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_014",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "015",
+          "description": "Mandarin Chinese male numbered preset 015 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_015",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "016",
+          "description": "Mandarin Chinese male numbered preset 016 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_016",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "020",
+          "description": "Mandarin Chinese male numbered preset 020 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_020",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "025",
+          "description": "Mandarin Chinese male numbered preset 025 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_025",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "029",
+          "description": "Mandarin Chinese male numbered preset 029 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_029",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "030",
+          "description": "Mandarin Chinese male numbered preset 030 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_030",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "031",
+          "description": "Mandarin Chinese male numbered preset 031 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_031",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "033",
+          "description": "Mandarin Chinese male numbered preset 033 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_033",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "034",
+          "description": "Mandarin Chinese male numbered preset 034 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_034",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "035",
+          "description": "Mandarin Chinese male numbered preset 035 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_035",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "037",
+          "description": "Mandarin Chinese male numbered preset 037 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_037",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "041",
+          "description": "Mandarin Chinese male numbered preset 041 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_041",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "045",
+          "description": "Mandarin Chinese male numbered preset 045 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_045",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "050",
+          "description": "Mandarin Chinese male numbered preset 050 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_050",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "052",
+          "description": "Mandarin Chinese male numbered preset 052 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_052",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "053",
+          "description": "Mandarin Chinese male numbered preset 053 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_053",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "054",
+          "description": "Mandarin Chinese male numbered preset 054 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_054",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "055",
+          "description": "Mandarin Chinese male numbered preset 055 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_055",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "056",
+          "description": "Mandarin Chinese male numbered preset 056 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_056",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "057",
+          "description": "Mandarin Chinese male numbered preset 057 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_057",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "058",
+          "description": "Mandarin Chinese male numbered preset 058 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_058",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "061",
+          "description": "Mandarin Chinese male numbered preset 061 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_061",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "062",
+          "description": "Mandarin Chinese male numbered preset 062 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_062",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "063",
+          "description": "Mandarin Chinese male numbered preset 063 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_063",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "064",
+          "description": "Mandarin Chinese male numbered preset 064 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_064",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "065",
+          "description": "Mandarin Chinese male numbered preset 065 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_065",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "066",
+          "description": "Mandarin Chinese male numbered preset 066 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_066",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "068",
+          "description": "Mandarin Chinese male numbered preset 068 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_068",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "069",
+          "description": "Mandarin Chinese male numbered preset 069 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_069",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "080",
+          "description": "Mandarin Chinese male numbered preset 080 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_080",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "081",
+          "description": "Mandarin Chinese male numbered preset 081 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_081",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "082",
+          "description": "Mandarin Chinese male numbered preset 082 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_082",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "089",
+          "description": "Mandarin Chinese male numbered preset 089 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_089",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "091",
+          "description": "Mandarin Chinese male numbered preset 091 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_091",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "095",
+          "description": "Mandarin Chinese male numbered preset 095 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_095",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "096",
+          "description": "Mandarin Chinese male numbered preset 096 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_096",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "097",
+          "description": "Mandarin Chinese male numbered preset 097 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_097",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "098",
+          "description": "Mandarin Chinese male numbered preset 098 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_098",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        },
+        {
+          "catalog_number": "100",
+          "description": "Mandarin Chinese male numbered preset 100 from the Kokoro v1.1-zh native voice set.",
+          "gender": "male",
+          "native_language": "Chinese (Mandarin)",
+          "recommended_scenarios": [
+            "Mandarin narration",
+            "Chinese dialogue",
+            "offline preview"
+          ],
+          "source_notes": "Derived from the v1.1-zh native numbered voice asset name.",
+          "speaker": "zm_100",
+          "voice_set": "Kokoro-82M-v1.1-zh"
+        }
+      ],
+      "preset_voices": [
+        "af_maple",
+        "af_sol",
+        "bf_vale",
+        "zf_001",
+        "zf_002",
+        "zf_003",
+        "zf_004",
+        "zf_005",
+        "zf_006",
+        "zf_007",
+        "zf_008",
+        "zf_017",
+        "zf_018",
+        "zf_019",
+        "zf_021",
+        "zf_022",
+        "zf_023",
+        "zf_024",
+        "zf_026",
+        "zf_027",
+        "zf_028",
+        "zf_032",
+        "zf_036",
+        "zf_038",
+        "zf_039",
+        "zf_040",
+        "zf_042",
+        "zf_043",
+        "zf_044",
+        "zf_046",
+        "zf_047",
+        "zf_048",
+        "zf_049",
+        "zf_051",
+        "zf_059",
+        "zf_060",
+        "zf_067",
+        "zf_070",
+        "zf_071",
+        "zf_072",
+        "zf_073",
+        "zf_074",
+        "zf_075",
+        "zf_076",
+        "zf_077",
+        "zf_078",
+        "zf_079",
+        "zf_083",
+        "zf_084",
+        "zf_085",
+        "zf_086",
+        "zf_087",
+        "zf_088",
+        "zf_090",
+        "zf_092",
+        "zf_093",
+        "zf_094",
+        "zf_099",
+        "zm_009",
+        "zm_010",
+        "zm_011",
+        "zm_012",
+        "zm_013",
+        "zm_014",
+        "zm_015",
+        "zm_016",
+        "zm_020",
+        "zm_025",
+        "zm_029",
+        "zm_030",
+        "zm_031",
+        "zm_033",
+        "zm_034",
+        "zm_035",
+        "zm_037",
+        "zm_041",
+        "zm_045",
+        "zm_050",
+        "zm_052",
+        "zm_053",
+        "zm_054",
+        "zm_055",
+        "zm_056",
+        "zm_057",
+        "zm_058",
+        "zm_061",
+        "zm_062",
+        "zm_063",
+        "zm_064",
+        "zm_065",
+        "zm_066",
+        "zm_068",
+        "zm_069",
+        "zm_080",
+        "zm_081",
+        "zm_082",
+        "zm_089",
+        "zm_091",
+        "zm_095",
+        "zm_096",
+        "zm_097",
+        "zm_098",
+        "zm_100"
+      ],
+      "risk_level": "low",
+      "risk_notes": [
+        "preset_voice_identity",
+        "voice_blend_style_similarity",
+        "synthetic_content_disclosure_recommended"
+      ],
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+      "status": "validated",
+      "supported_languages": [
+        "cmn",
+        "zh",
+        "en-us",
+        "en-gb"
+      ],
+      "tts_capabilities": [
+        "preset_voice",
+        "frozen_voice",
+        "voice_blend",
+        "style_control",
+        "audio_boundary_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "frozen_voice",
+    "preset_voice",
+    "voice_blend",
+    "style_control",
+    "audio_boundary_control"
+  ]
+}

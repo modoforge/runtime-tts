@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modoforge-tts-f5-runtime"
+version = "0.1.0"
+description = "Standalone F5-TTS runtime for ModoForge"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ModoForge" }]
+dependencies = [
+    "anyio>=4.4",
+    "fastapi>=0.115",
+    "f5-tts>=1.1.21,<2",
+    "huggingface-hub>=0.23",
+    "librosa>=0.10",
+    "numpy>=1.24",
+    "pydantic>=2.8",
+    "soundfile>=0.12",
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    "transformers>=4.40",
+    "uvicorn[standard]>=0.30",
+    "vocos>=0.1",
+]
+
+# Tracks upstream SWivid/F5-TTS 1.1.x. f5-tts already pulls in the heavy
+# deps (torch, torchaudio, transformers, vocos, librosa, hydra-core,
+# torchdiffeq, cached_path, ema_pytorch, x_transformers, ...). We pin the
+# f5-tts minor range and keep torch/transformers loose so f5-tts can pick
+# compatible versions per-platform; the install scripts inject the correct
+# torch index URL for cpu/cu124 etc.
+[project.scripts]
+modoforge-tts-f5-runtime = "modoforge_tts_f5_runtime.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/modoforge_tts_f5_runtime",
+    "src/modoforge_runtime_protocol",
+    "src/modoforge_runtime_common",
+    "src/modoforge_runtime_server_common",
+]

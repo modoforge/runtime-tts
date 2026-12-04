@@ -1,0 +1,135 @@
+{
+  "clone_modes": [
+    "reference-zero-shot"
+  ],
+  "default_model": "ResembleAI/chatterbox",
+  "default_sample_rate": 24000,
+  "design_modes": [],
+  "kind": "tts",
+  "model_families": [
+    "chatterbox.classic",
+    "chatterbox.multilingual",
+    "chatterbox.turbo"
+  ],
+  "provider": "chatterbox",
+  "supported_models": [
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning",
+        "emotion"
+      ],
+      "default_language": "en",
+      "id": "ResembleAI/chatterbox",
+      "license": "MIT",
+      "model_family": "chatterbox.classic",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "emotion_exaggeration_control",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/ResembleAI/chatterbox",
+      "status": "validated",
+      "supported_languages": [
+        "en"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "emotion",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning",
+        "emotion",
+        "multilingual"
+      ],
+      "default_language": "en",
+      "id": "ResembleAI/chatterbox-multilingual",
+      "license": "MIT",
+      "model_family": "chatterbox.multilingual",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "emotion_exaggeration_control",
+        "multilingual_impersonation",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/ResembleAI/chatterbox-multilingual",
+      "status": "validated",
+      "supported_languages": [
+        "ar",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "sw",
+        "tr",
+        "zh"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "emotion",
+        "generation_control"
+      ]
+    },
+    {
+      "capabilities": [
+        "tts",
+        "voice_cloning",
+        "emotion",
+        "low_latency"
+      ],
+      "default_language": "en",
+      "id": "ResembleAI/chatterbox-turbo",
+      "license": "MIT",
+      "model_family": "chatterbox.turbo",
+      "preset_voice_details": [],
+      "preset_voices": [],
+      "risk_level": "high",
+      "risk_notes": [
+        "voice_cloning_consent_required",
+        "low_latency_abuse_surface",
+        "reference_audio_privacy"
+      ],
+      "source": "https://huggingface.co/ResembleAI/chatterbox-turbo",
+      "status": "validated",
+      "supported_languages": [
+        "en"
+      ],
+      "tts_capabilities": [
+        "reference_zero_shot",
+        "generation_control",
+        "style_control"
+      ]
+    }
+  ],
+  "tts_capabilities": [
+    "reference_zero_shot",
+    "emotion",
+    "style_control",
+    "generation_control"
+  ]
+}
