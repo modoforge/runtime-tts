@@ -44,7 +44,6 @@ class TTSRuntimeProvider(ABC):
         self,
         *,
         model: str,
-        device: str,
         progress: Callable[[str], None] | None = None,
     ) -> None:
         ...

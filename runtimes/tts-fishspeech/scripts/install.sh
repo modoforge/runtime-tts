@@ -92,7 +92,7 @@ scipy==1.15.3
 torchmetrics==1.8.2
 EOF
   "${fish_uv}" pip install --python "${VENV_PY}" --overrides "${overrides_file}" \
-    "${PACKAGE_ROOT}" "torch==2.8.0" "torchaudio==2.8.0" || return $?
+    "${RUNTIME_COMMON_ROOT}" "${PACKAGE_ROOT}" "torch==2.8.0" "torchaudio==2.8.0" || return $?
   "${VENV_PY}" - <<'PY'
 from importlib.metadata import distribution
 from pathlib import Path
@@ -122,5 +122,7 @@ print(
 PY
 }
 
-source "$(dirname "$0")/install-common.sh"
+RUNTIME_COMMON_ROOT="${MODOFORGE_RUNTIME_COMMON_ROOT:-$(dirname "$0")/../../../runtime-common}"
+RUNTIME_COMMON_ROOT="$(cd "${RUNTIME_COMMON_ROOT}" && pwd)"
+source "${RUNTIME_COMMON_ROOT}/scripts/install.sh"
 installer_main "$@"

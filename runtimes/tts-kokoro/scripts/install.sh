@@ -36,7 +36,7 @@ runtime_install_dependencies() {
   else
     installer_venv_pip install "torch==2.6.0" || return $?
   fi
-  installer_venv_pip install "${PACKAGE_ROOT}" "torch==2.6.0" || return $?
+  installer_venv_pip install "${RUNTIME_COMMON_ROOT}" "${PACKAGE_ROOT}" "torch==2.6.0" || return $?
 }
 
 runtime_configure_launchers() {
@@ -44,5 +44,7 @@ runtime_configure_launchers() {
   RUNTIME_LAUNCHER_ENV_VALUES=("${PYTORCH_ENABLE_MPS_FALLBACK:-1}")
 }
 
-source "$(dirname "$0")/install-common.sh"
+RUNTIME_COMMON_ROOT="${MODOFORGE_RUNTIME_COMMON_ROOT:-$(dirname "$0")/../../../runtime-common}"
+RUNTIME_COMMON_ROOT="$(cd "${RUNTIME_COMMON_ROOT}" && pwd)"
+source "${RUNTIME_COMMON_ROOT}/scripts/install.sh"
 installer_main "$@"

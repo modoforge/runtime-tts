@@ -10,9 +10,9 @@ from __future__ import annotations
 import argparse
 import sys
 
+from modoforge_runtime_common.cli_helpers import require_absolute
 from modoforge_runtime_protocol.tts import voice_descriptor_line
 
-from modoforge_tts_qwen_runtime.commands._common import require_absolute
 from modoforge_tts_qwen_runtime.errors import InvalidArgumentError
 from modoforge_tts_qwen_runtime.manifest import DEFAULT_VOICE
 from modoforge_tts_qwen_runtime.providers import get_tts_provider
@@ -28,7 +28,7 @@ def run(args: argparse.Namespace) -> int:
     if not instructions:
         raise InvalidArgumentError("--instructions must not be empty")
 
-    artifact_dir = require_absolute(args.artifact_dir, "artifact-dir")
+    artifact_dir = require_absolute(args.artifact_dir, "--artifact-dir")
     artifact_dir.mkdir(parents=True, exist_ok=True)
 
     provider = get_tts_provider(args.provider)

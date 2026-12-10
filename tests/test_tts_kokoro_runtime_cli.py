@@ -53,11 +53,8 @@ class StubKokoroProvider(TTSRuntimeProvider):
             "load_options": dict(load_options),
         })
 
-    def download_model(self, *, model, device, progress=None):
-        StubKokoroProvider.download_calls.append({
-            "model": model,
-            "device": device,
-        })
+    def download_model(self, *, model, progress=None):
+        StubKokoroProvider.download_calls.append({"model": model})
         if progress:
             progress("stub asset: ready")
         return None
@@ -86,24 +83,22 @@ def stub_provider(monkeypatch):
 
 
 class TestModels:
-    def test_pull_defaults_single_provider_and_cpu_device(self, stub_provider, capsys):
+    def test_pull_defaults_single_provider(self, stub_provider, capsys):
         rc = cli.main([
             "models", "pull",
             "--model", "hexgrad/Kokoro-82M",
         ])
 
         assert rc == 0
-        output = capsys.readouterr().out
-        assert "Model downloads" in output
-        assert "runtime   tts-kokoro" in output
-        assert "[1/1] kokoro  device=cpu" in output
-        assert "model    hexgrad/Kokoro-82M" in output
-        assert "detail   stub asset: ready" in output
-        assert "status   OK native torch checkpoint ready" in output
-        assert stub_provider.download_calls == [{
-            "model": "hexgrad/Kokoro-82M",
-            "device": "cpu",
-        }]
+        lines = capsys.readouterr().out.splitlines()
+        assert "Model downloads" in lines
+        assert "  runtime   tts-kokoro" in lines
+        assert "  providers tts:kokoro" in lines
+        assert "[1/1] kokoro" in lines
+        assert "  model    hexgrad/Kokoro-82M" in lines
+        assert "  detail   stub asset: ready" in lines
+        assert any(line.startswith("  status   OK ready") for line in lines)
+        assert stub_provider.download_calls == [{"model": "hexgrad/Kokoro-82M"}]
 
 
 class TestNativeProviderBoundary:

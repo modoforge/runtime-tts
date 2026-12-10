@@ -115,7 +115,7 @@ MODOFORGE_GITHUB_MIRROR=https://gh-proxy.com/ \
 
 v4 pretrained bundle 布局严格跟随上游 `pretrained_models` 目录。runtime 会设置 `GPT_SOVITS_PRETRAINED_DIR`，让上游配置（`GPT_SoVITS/configs/tts_infer.yaml`）无需代码 patch 即可解析正确权重。
 
-此 runtime 的 `models pull` 会刻意抛出 `UnsupportedOperationError`：上游权重下载流程无法化约为单个 ModelScope/HF 调用。请使用官方 prepare script，并将结果 bundle 复制到 `$MODOFORGE_MODELS_DIR/tts_gpt_sovits/pretrained`。
+`models pull --model gpt-sovits-v4` 会从 `lj1995/GPT-SoVITS` 把 v4 bundle 下载到 `$MODOFORGE_MODELS_DIR/tts_gpt_sovits/pretrained`；Hub 客户端失败时回退为逐文件直接下载。
 
 ## CLI reference
 
@@ -180,7 +180,7 @@ modoforge-tts-gpt-sovits-runtime synthesize \
 modoforge-tts-gpt-sovits-runtime clone        # 冻结 zero-shot voice profile
 modoforge-tts-gpt-sovits-runtime doctor       # runtime 健康检查
 modoforge-tts-gpt-sovits-runtime providers list
-modoforge-tts-gpt-sovits-runtime models pull  # 不支持：见上文
+modoforge-tts-gpt-sovits-runtime models pull --model gpt-sovits-v4
 ```
 
 ## License notes

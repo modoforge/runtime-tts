@@ -10,7 +10,6 @@ from __future__ import annotations
 import importlib
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -506,13 +505,3 @@ def test_runtime_environment_uses_domain_cache(
         if value is None:
             continue
         assert "/shared/" not in value
-
-
-# ── Sync script must keep vendored copies aligned ───────────────────
-
-
-def test_sync_tts_runtime_common_check_passes():
-    subprocess.run(
-        [sys.executable, "runtime-common/scripts/sync_packages.py", ".", "--check"],
-        cwd=ROOT, check=True,
-    )

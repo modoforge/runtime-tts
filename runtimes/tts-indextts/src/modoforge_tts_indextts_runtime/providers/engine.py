@@ -17,6 +17,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from modoforge_runtime_protocol.commands import MODELS_PULL
+
 from modoforge_tts_indextts_runtime.errors import (
     InvalidArgumentError,
     MissingDependencyError,
@@ -24,7 +26,6 @@ from modoforge_tts_indextts_runtime.errors import (
 )
 from modoforge_tts_indextts_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_indextts_runtime.runtime import indextts_model_dir
-
 
 # ── Init kwargs accepted by the engine constructors ────────────────────
 _V1_INIT_KEYS = {"use_fp16", "use_cuda_kernel"}
@@ -149,14 +150,13 @@ class IndexTTSProvider(TTSRuntimeProvider):
             return False, f"indextts not importable: {exc}"
         return True, "indextts available"
 
-    def download_model(self, *, model: str, device: str) -> None:
+    def download_model(self, *, model: str) -> None:
         try:
             from modelscope import snapshot_download as ms_download  # type: ignore
         except ImportError as exc:
             raise MissingDependencyError(
                 "modelscope is not installed; install with extras [indextts]"
             ) from exc
-        del device
         target = indextts_model_dir(model)
         ms_download(model, local_dir=str(target))
 
@@ -173,7 +173,7 @@ class IndexTTSProvider(TTSRuntimeProvider):
         if not local_dir.is_dir() or not any(local_dir.iterdir()):
             raise InvalidArgumentError(
                 f"indextts weights not found under {local_dir}; "
-                f"run `models pull --provider indextts --model {model} --device cpu`"
+                f"run `{' '.join(MODELS_PULL.argv(provider='indextts', model=model))}`"
             )
         return local_dir
 

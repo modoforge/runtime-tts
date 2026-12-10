@@ -46,8 +46,7 @@ other models fall back to the V1.5 entry point.
 ```bash
 modoforge-tts-indextts-runtime models pull \
     --provider indextts \
-    --model IndexTeam/IndexTTS-2 \
-    --device cpu
+    --model IndexTeam/IndexTTS-2
 ```
 
 ## Provider/model capability matrix

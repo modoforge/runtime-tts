@@ -41,8 +41,7 @@ Provider: `fishspeech`。
 ```bash
 modoforge-tts-fishspeech-runtime models pull \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini \
-  --device cpu
+  --model fishaudio/openaudio-s1-mini
 ```
 
 snapshot 会下载到 `$MODOFORGE_MODELS_DIR/tts_fishspeech/<model_basename>/`，并且必须包含 `codec.pth`（DAC decoder）以及 LLaMA-style text-to-semantic checkpoint。

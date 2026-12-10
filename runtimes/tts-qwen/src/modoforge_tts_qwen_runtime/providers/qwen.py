@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict
 from importlib import util as importlib_util
-import json
 from pathlib import Path
 from typing import Any, Mapping
+
+from modoforge_runtime_protocol.commands import MODELS_PULL
 
 from modoforge_tts_qwen_runtime.errors import (
     InvalidArgumentError,
@@ -260,7 +262,8 @@ class QwenProvider(TTSRuntimeProvider):
             expected = qwen_model_dir(model)
             raise InvalidArgumentError(
                 f"Qwen model is not available locally: {model!r}; "
-                f"expected {expected}. Run `models pull --model {model}` first "
+                f"expected {expected}. "
+                f"Run `{' '.join(MODELS_PULL.argv(provider='qwen', model=model))}` first "
                 "or pass an existing local model directory."
             )
 

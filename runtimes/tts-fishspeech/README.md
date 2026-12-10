@@ -52,8 +52,7 @@ Pull weights into the runtime's model cache:
 ```bash
 modoforge-tts-fishspeech-runtime models pull \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini \
-  --device cpu
+  --model fishaudio/openaudio-s1-mini
 ```
 
 The snapshot is downloaded into

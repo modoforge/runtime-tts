@@ -14,7 +14,6 @@ from modoforge_tts_f5_runtime.errors import (
 from modoforge_tts_f5_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_f5_runtime.runtime import f5_model_dir
 
-
 # Keys forwarded to f5_tts.api.F5TTS.__init__ (see upstream api.py).
 _LOAD_KEYS: tuple[str, ...] = (
     "ckpt_file",
@@ -117,14 +116,13 @@ class F5TTSProvider(TTSRuntimeProvider):
             return False, f"f5-tts not importable: {exc}"
         return True, "f5-tts available"
 
-    def download_model(self, *, model: str, device: str) -> None:
+    def download_model(self, *, model: str) -> None:
         try:
             from huggingface_hub import snapshot_download  # type: ignore
         except ImportError as exc:
             raise MissingDependencyError(
                 "huggingface-hub is not installed; install with extras [f5]"
             ) from exc
-        del device
         # F5-TTS publishes weights under SWivid/F5-TTS on HuggingFace; we
         # snapshot the relevant checkpoint subfolder by model id.
         target_dir = f5_model_dir(model)

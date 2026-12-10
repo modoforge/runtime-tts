@@ -43,7 +43,7 @@ class StubIndexTTSProvider(TTSRuntimeProvider):
     def health_check(self):
         return True, "stub ready"
 
-    def download_model(self, *, model, device):
+    def download_model(self, *, model):
         return None
 
 

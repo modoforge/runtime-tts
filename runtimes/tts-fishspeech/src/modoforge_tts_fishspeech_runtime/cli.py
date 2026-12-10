@@ -5,17 +5,20 @@ from __future__ import annotations
 import argparse
 
 from modoforge_runtime_common.runtime_cli import RuntimeCLI
+from modoforge_runtime_server_common.tts import server as tts_server
+
 from modoforge_tts_fishspeech_runtime.commands import (
     clone,
     doctor,
-    models_prefetch,
-    models_pull,
-    server,
     synthesize,
     synthesize_segments,
 )
 from modoforge_tts_fishspeech_runtime.manifest import model_scan_rules
-from modoforge_tts_fishspeech_runtime.runtime import RUNTIME, configure_runtime_environment
+from modoforge_tts_fishspeech_runtime.providers import download_model
+from modoforge_tts_fishspeech_runtime.runtime import (
+    RUNTIME,
+    configure_runtime_environment,
+)
 
 
 def build_cli() -> RuntimeCLI:
@@ -39,16 +42,15 @@ def build_cli() -> RuntimeCLI:
         run=clone.run, help="freeze a zero-shot voice profile",
     )
     cli.register_command(
-        "server", add_arguments=server.add_arguments,
-        run=server.run, help="run the TTS HTTP server",
+        "server", add_arguments=tts_server.add_arguments,
+        run=tts_server.run, help="run the TTS HTTP server",
     )
     cli.register_doctor(doctor.CHECKS)
     cli.register_manifest_provider()
     cli.register_manifest_install()
     cli.register_providers_list()
     cli.register_model_list(model_scan_rules(RUNTIME.models_root))
-    cli.register_model_pull(models_pull)
-    cli.register_model_prefetch(models_prefetch)
+    cli.register_model_downloads(download_model)
     return cli
 
 

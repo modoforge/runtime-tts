@@ -30,6 +30,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
 
+from modoforge_runtime_protocol.commands import MODELS_PULL
+
 from modoforge_tts_kokoro_runtime.errors import (
     InvalidArgumentError,
     MissingDependencyError,
@@ -37,7 +39,6 @@ from modoforge_tts_kokoro_runtime.errors import (
 )
 from modoforge_tts_kokoro_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_kokoro_runtime.runtime import kokoro_model_dir
-
 
 _KOKORO_82M_V10_VOICES: tuple[str, ...] = (
     "af_heart", "af_alloy", "af_aoede", "af_bella", "af_jessica",
@@ -275,10 +276,8 @@ class KokoroProvider(TTSRuntimeProvider):
         self,
         *,
         model: str,
-        device: str,
         progress: Callable[[str], None] | None = None,
     ) -> None:
-        del device
         try:
             from huggingface_hub import hf_hub_download  # type: ignore
         except ImportError as exc:
@@ -472,7 +471,7 @@ class KokoroProvider(TTSRuntimeProvider):
         if not model_path.is_file() or not config_path.is_file() or not voices_dir.is_dir():
             raise InvalidArgumentError(
                 f"kokoro native assets not found under {target_dir}; "
-                f"run `models pull --provider kokoro --model {model} --device cpu` first"
+                f"run `{' '.join(MODELS_PULL.argv(provider='kokoro', model=model))}` first"
             )
         return model_path, config_path, voices_dir
 

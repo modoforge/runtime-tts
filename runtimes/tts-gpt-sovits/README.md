@@ -160,10 +160,9 @@ directory exactly. The runtime sets `GPT_SOVITS_PRETRAINED_DIR` so the
 upstream config (`GPT_SoVITS/configs/tts_infer.yaml`) resolves the right
 weights without any code patching.
 
-`models pull` deliberately raises `UnsupportedOperationError` for this
-runtime: the upstream weight download flow is not reducible to a single
-ModelScope/HF call. Use the official prepare script and copy the
-resulting bundle into `$MODOFORGE_MODELS_DIR/tts_gpt_sovits/pretrained`.
+`models pull --model gpt-sovits-v4` downloads the v4 bundle from
+`lj1995/GPT-SoVITS` into `$MODOFORGE_MODELS_DIR/tts_gpt_sovits/pretrained`,
+falling back to direct file downloads when the Hub client fails.
 
 ## CLI reference
 
@@ -229,7 +228,7 @@ modoforge-tts-gpt-sovits-runtime synthesize \
 modoforge-tts-gpt-sovits-runtime clone        # freeze a zero-shot voice profile
 modoforge-tts-gpt-sovits-runtime doctor       # health-check the runtime
 modoforge-tts-gpt-sovits-runtime providers list
-modoforge-tts-gpt-sovits-runtime models pull  # NOT supported: see above
+modoforge-tts-gpt-sovits-runtime models pull --model gpt-sovits-v4
 ```
 
 ## License notes

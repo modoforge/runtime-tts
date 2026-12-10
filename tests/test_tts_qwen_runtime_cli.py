@@ -129,8 +129,7 @@ def test_runtime_device_rejects_unavailable_cuda(monkeypatch):
     from modoforge_tts_qwen_runtime import device
 
     monkeypatch.setattr(common_device, "available_device_families", lambda: frozenset({"cpu"}))
-    monkeypatch.setattr(device, "resolve_runtime_device", common_device.resolve_device)
-    with pytest.raises(device.InvalidArgumentError, match="not available"):
+    with pytest.raises(common_device.InvalidArgumentError, match="not available"):
         device.resolve_device("cuda:0")
 
 

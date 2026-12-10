@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.10,<0.12"]
+build-backend = "uv_build"
 
 [project]
 name = "modoforge-tts-indextts-runtime"
@@ -10,6 +10,7 @@ requires-python = ">=3.10,<3.12"
 license = { text = "Apache-2.0" }
 authors = [{ name = "ModoForge" }]
 dependencies = [
+    "modoforge-runtime-common==0.1.0",
     "anyio>=4.4",
     "fastapi>=0.115",
     "indextts @ git+https://github.com/index-tts/index-tts.git@b5bd6579e3b1",
@@ -27,18 +28,5 @@ dependencies = [
 [project.scripts]
 modoforge-tts-indextts-runtime = "modoforge_tts_indextts_runtime.cli:main"
 
-[tool.hatch.metadata]
-# IndexTTS is only distributed via GitHub, so the ``indextts`` extra
-# carries a PEP 508 direct reference (``indextts @ git+https://...``).
-# Hatchling rejects direct references in published metadata by default;
-# this runtime is intentionally never uploaded to a package index, so we
-# opt in to allow them.
-allow-direct-references = true
-
-[tool.hatch.build.targets.wheel]
-packages = [
-    "src/modoforge_tts_indextts_runtime",
-    "src/modoforge_runtime_protocol",
-    "src/modoforge_runtime_common",
-    "src/modoforge_runtime_server_common",
-]
+[tool.uv.sources]
+modoforge-runtime-common = { path = "../../runtime-common" }

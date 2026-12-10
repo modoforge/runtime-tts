@@ -263,7 +263,7 @@ def test_manifest_exposes_voxcpm_provider(stub_provider, capsys):
 
 
 def test_models_prefetch_uses_default_model(stub_provider, capsys):
-    rc = cli.main(["models", "prefetch", "--provider", "voxcpm"])
+    rc = cli.main(["models", "prefetch"])
 
     assert rc == 0
     assert StubVoxCPMProvider.downloaded_models == ["openbmb/VoxCPM2"]
@@ -272,4 +272,4 @@ def test_models_prefetch_uses_default_model(stub_provider, capsys):
     assert "runtime   tts-voxcpm" in output
     assert "[1/1] voxcpm" in output
     assert "model    openbmb/VoxCPM2" in output
-    assert "status   OK local model ready" in output
+    assert "status   OK ready" in output

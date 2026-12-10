@@ -156,7 +156,7 @@ Tuning hints:
 ## Model download and cache
 
 ```bash
-modoforge-tts-f5-runtime models pull --provider f5-tts --model F5TTS_v1_Base --device cuda
+modoforge-tts-f5-runtime models pull --provider f5-tts --model F5TTS_v1_Base
 modoforge-tts-f5-runtime doctor      --provider f5-tts
 modoforge-tts-f5-runtime providers list
 ```

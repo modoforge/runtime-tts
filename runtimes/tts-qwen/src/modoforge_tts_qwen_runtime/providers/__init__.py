@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from modoforge_runtime_common.model_command import ModelDownload
+
 from modoforge_tts_qwen_runtime.errors import InvalidArgumentError
 from modoforge_tts_qwen_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_qwen_runtime.providers.qwen import QwenProvider
@@ -20,5 +22,5 @@ def get_tts_provider(name: str) -> TTSRuntimeProvider:
     return cls()
 
 
-def all_providers() -> dict[str, str]:
-    return {name: "tts" for name in _TTS_PROVIDERS}
+def download_model(request: ModelDownload) -> None:
+    get_tts_provider(request.provider).download_model(model=request.model)

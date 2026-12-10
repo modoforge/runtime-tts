@@ -201,7 +201,6 @@ def test_download_model_materializes_native_assets(
 
     kokoro_provider.KokoroProvider().download_model(
         model=model_id,
-        device="cpu",
     )
 
     assert (target_dir / "config.json").read_text(encoding="utf-8") == '{"vocab": {}}'
@@ -270,7 +269,6 @@ def test_download_model_falls_back_to_direct_resolve_download(
 
     kokoro_provider.KokoroProvider().download_model(
         model="hexgrad/Kokoro-82M",
-        device="cpu",
     )
 
     assert (target_dir / "config.json").read_bytes() == b"config.json"

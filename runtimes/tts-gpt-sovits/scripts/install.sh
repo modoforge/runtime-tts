@@ -54,7 +54,7 @@ runtime_install_dependencies() {
         "torch==${torch_version}" "torchaudio==${torch_version}" || return $?
       ;;
   esac
-  installer_venv_pip install "${PACKAGE_ROOT}" \
+  installer_venv_pip install "${RUNTIME_COMMON_ROOT}" "${PACKAGE_ROOT}" \
     "torch==${torch_version}" "torchaudio==${torch_version}" || return $?
 }
 
@@ -75,5 +75,7 @@ runtime_print_summary_extra() {
   echo "  pretrained:  ${PRETRAINED_DIR}"
 }
 
-source "$(dirname "$0")/install-common.sh"
+RUNTIME_COMMON_ROOT="${MODOFORGE_RUNTIME_COMMON_ROOT:-$(dirname "$0")/../../../runtime-common}"
+RUNTIME_COMMON_ROOT="$(cd "${RUNTIME_COMMON_ROOT}" && pwd)"
+source "${RUNTIME_COMMON_ROOT}/scripts/install.sh"
 installer_main "$@"

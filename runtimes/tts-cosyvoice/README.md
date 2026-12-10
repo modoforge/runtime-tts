@@ -383,8 +383,8 @@ content and copies the reference timbre.
 | ------- | ----- | ----------- |
 | `voices list` | `--provider`, `--model`, `--device` | List SFT speaker ids shipped with the checkpoint. |
 | `voices register` | `--provider`, `--model`, `--device`, `--reference-audio`, `--reference-text-file`, `--zero-shot-spk-id`, `--save` / `--no-save` | Register a stable zero-shot speaker into the checkpoint and optionally persist `spk2info.pt`. |
-| `models pull` | `--provider`, `--model`, `--device` | Download one registered model. |
-| `models prefetch` | `--device`, optional `--providers cosyvoice,...` | Download all supported models for selected providers; defaults to all providers. |
+| `models pull` | `--provider`, `--model` | Download one registered model. |
+| `models prefetch` | optional `--kind`, `--provider`, `--all` | Download the default model of the selected providers, or every supported model with `--all`; defaults to all providers. |
 | `providers list` | none | Print provider metadata, supported models and voice capability flags. |
 | `doctor` | none | Print environment, torch, third-party source and provider health diagnostics. |
 
@@ -449,8 +449,8 @@ modoforge-tts-cosyvoice-runtime voices register \
 modoforge-tts-cosyvoice-runtime doctor
 modoforge-tts-cosyvoice-runtime providers list
 modoforge-tts-cosyvoice-runtime models pull \
-  --provider cosyvoice --model iic/CosyVoice2-0.5B --device cpu
-modoforge-tts-cosyvoice-runtime models prefetch --device cpu [--providers cosyvoice]
+  --provider cosyvoice --model iic/CosyVoice2-0.5B
+modoforge-tts-cosyvoice-runtime models prefetch [--all]
 ```
 
 CosyVoice-specific flags are intentionally available alongside the generic

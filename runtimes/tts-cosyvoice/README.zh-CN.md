@@ -323,8 +323,8 @@ modoforge-tts-cosyvoice-runtime synthesize-segments \
 | ------- | ----- | ---- |
 | `voices list` | `--provider`、`--model`、`--device` | 列出 checkpoint 内置的 SFT speaker ids。 |
 | `voices register` | `--provider`、`--model`、`--device`、`--reference-audio`、`--reference-text-file`、`--zero-shot-spk-id`、`--save` / `--no-save` | 将稳定 zero-shot speaker 注册到 checkpoint，并可选择持久化 `spk2info.pt`。 |
-| `models pull` | `--provider`、`--model`、`--device` | 下载单个已注册模型。 |
-| `models prefetch` | `--device`，可选 `--providers cosyvoice,...` | 为选定 provider 下载全部支持模型；默认所有 provider。 |
+| `models pull` | `--provider`、`--model` | 下载单个已注册模型。 |
+| `models prefetch` | 可选 `--kind`、`--provider`、`--all` | 为选定 provider 下载默认模型，加 `--all` 下载全部支持模型；默认所有 provider。 |
 | `providers list` | 无 | 打印 provider metadata、支持模型与 voice capability flags。 |
 | `doctor` | 无 | 打印环境、torch、third-party source 与 provider health 诊断。 |
 
@@ -391,8 +391,8 @@ modoforge-tts-cosyvoice-runtime voices register \
 modoforge-tts-cosyvoice-runtime doctor
 modoforge-tts-cosyvoice-runtime providers list
 modoforge-tts-cosyvoice-runtime models pull \
-  --provider cosyvoice --model iic/CosyVoice2-0.5B --device cpu
-modoforge-tts-cosyvoice-runtime models prefetch --device cpu [--providers cosyvoice]
+  --provider cosyvoice --model iic/CosyVoice2-0.5B
+modoforge-tts-cosyvoice-runtime models prefetch [--all]
 ```
 
 CosyVoice 专属 flag 会与通用 ModoForge flag 并列暴露，方便调用方在不修改 runtime 契约的前提下使用上游新能力。`--mode auto` 保持旧行为：reference audio + transcript 走 zero-shot；只有 reference audio 走 cross-lingual；instruction + reference audio 走 instruct2；instruction + `--voice` 走 CosyVoice 1 instruct；只有 `--voice` 走 SFT。

@@ -24,6 +24,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from modoforge_runtime_protocol.commands import MODELS_PULL
+
 from modoforge_tts_fishspeech_runtime.errors import (
     InvalidArgumentError,
     MissingDependencyError,
@@ -125,14 +127,13 @@ class FishSpeechProvider(TTSRuntimeProvider):
             return False, f"fish-speech not importable: {exc}"
         return True, "fish-speech available"
 
-    def download_model(self, *, model: str, device: str) -> None:
+    def download_model(self, *, model: str) -> None:
         try:
             from huggingface_hub import snapshot_download  # type: ignore
         except ImportError as exc:
             raise MissingDependencyError(
                 "huggingface-hub is not installed; install with extras [fishspeech]"
             ) from exc
-        del device
         target = fishspeech_model_dir(model)
         target.mkdir(parents=True, exist_ok=True)
         snapshot_download(repo_id=model, local_dir=str(target))
@@ -166,7 +167,7 @@ class FishSpeechProvider(TTSRuntimeProvider):
         if not local_dir.is_dir() or not any(local_dir.iterdir()):
             raise InvalidArgumentError(
                 f"fish-speech weights not found under {local_dir}; "
-                f"run `models pull --provider fishspeech --model {model} --device cpu`"
+                f"run `{' '.join(MODELS_PULL.argv(provider='fishspeech', model=model))}`"
             )
         codec_path = local_dir / "codec.pth"
         if not codec_path.is_file():

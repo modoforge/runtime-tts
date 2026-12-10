@@ -11,12 +11,13 @@ import argparse
 import json
 from typing import Any
 
-from modoforge_tts_cosyvoice_runtime.commands._paths import (
+from modoforge_runtime_common.cli_helpers import (
     optional_file,
     require_absolute,
     require_file,
     safe_segment_name,
 )
+
 from modoforge_tts_cosyvoice_runtime.errors import InvalidArgumentError
 from modoforge_tts_cosyvoice_runtime.providers import get_tts_provider
 from modoforge_tts_cosyvoice_runtime.runtime import RUNTIME

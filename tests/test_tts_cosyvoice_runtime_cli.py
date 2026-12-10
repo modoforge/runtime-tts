@@ -54,10 +54,8 @@ class StubCosyVoiceProvider(TTSRuntimeProvider):
             "load_options": dict(load_options),
         })
 
-    def download_model(self, *, model, device):
-        StubCosyVoiceProvider.download_calls.append(
-            {"model": model, "device": device}
-        )
+    def download_model(self, *, model):
+        StubCosyVoiceProvider.download_calls.append({"model": model})
 
     def voice_convert(
         self, *, source_audio, reference_audio, output,
@@ -288,19 +286,15 @@ class TestModelsPull:
             *identity_args,
             "--provider", "cosyvoice",
             "--model", "iic/CosyVoice2-0.5B",
-            "--device", "cpu",
         ])
         assert rc == 0
-        assert stub_provider.download_calls == [
-            {"model": "iic/CosyVoice2-0.5B", "device": "cpu"}
-        ]
+        assert stub_provider.download_calls == [{"model": "iic/CosyVoice2-0.5B"}]
 
     def test_unknown_model(self, stub_provider):
         rc = cli.main([
             "models", "pull",
             "--provider", "cosyvoice",
             "--model", "nope",
-            "--device", "cpu",
         ])
         assert rc == 20
 

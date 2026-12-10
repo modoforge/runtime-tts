@@ -12,12 +12,13 @@ import argparse
 from pathlib import Path
 
 from modoforge_runtime_common.audit import write_request_audit
-from modoforge_tts_qwen_runtime.commands._common import (
+from modoforge_runtime_common.cli_helpers import (
     optional_file,
     parse_kv_pairs,
     require_absolute,
 )
 from modoforge_runtime_common.params import dest_of
+
 from modoforge_tts_qwen_runtime.errors import InvalidArgumentError
 from modoforge_tts_qwen_runtime.param import PROMOTED_GENERATE_KWARGS
 from modoforge_tts_qwen_runtime.providers import get_tts_provider
@@ -37,10 +38,10 @@ def run(args: argparse.Namespace) -> int:
     if args.reference_text is not None:
         reference_text = args.reference_text.strip() or None
 
-    output: Path = require_absolute(args.output, "output")
+    output: Path = require_absolute(args.output, "--output")
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    extra = parse_kv_pairs(args.extra_inference_args)
+    extra = parse_kv_pairs(args.extra_inference_args, label="--extra-inference-args")
     extra_inference_args: dict = {}
     for key in PROMOTED_GENERATE_KWARGS:
         attr = dest_of(key)
@@ -69,9 +70,9 @@ def run(args: argparse.Namespace) -> int:
         "voice": args.voice,
         "instructions": args.instructions,
         "language": args.language,
-        "reference_audio": optional_file(args.reference_audio, "reference-audio"),
+        "reference_audio": optional_file(args.reference_audio, "--reference-audio"),
         "reference_text": reference_text,
-        "voice_file": optional_file(args.voice_file, "voice-file"),
+        "voice_file": optional_file(args.voice_file, "--voice-file"),
         "sample_rate": args.sample_rate,
         "extra_inference_args": extra_inference_args,
     }

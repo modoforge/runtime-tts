@@ -38,8 +38,7 @@ runtime 会在解析后的模型目录名包含 `indextts-2` / `indextts2`（大
 ```bash
 modoforge-tts-indextts-runtime models pull \
     --provider indextts \
-    --model IndexTeam/IndexTTS-2 \
-    --device cpu
+    --model IndexTeam/IndexTTS-2
 ```
 
 ## Provider/model capability matrix

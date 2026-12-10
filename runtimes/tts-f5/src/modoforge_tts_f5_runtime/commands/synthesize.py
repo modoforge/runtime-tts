@@ -5,11 +5,12 @@ from __future__ import annotations
 import argparse
 from typing import Any
 
-from modoforge_runtime_common.params import dest_of
-from modoforge_tts_f5_runtime.commands._paths import (
+from modoforge_runtime_common.cli_helpers import (
     require_absolute,
     require_file,
 )
+from modoforge_runtime_common.params import dest_of
+
 from modoforge_tts_f5_runtime.errors import InvalidArgumentError
 from modoforge_tts_f5_runtime.providers import get_tts_provider
 from modoforge_tts_f5_runtime.providers.engine import _LOAD_KEYS

@@ -50,7 +50,7 @@ class StubFishSpeechProvider(TTSRuntimeProvider):
             "load_options": dict(load_options),
         })
 
-    def download_model(self, *, model, device):
+    def download_model(self, *, model):
         return None
 
     def list_reference_voices(self, *, library_dir=None):

@@ -13,18 +13,20 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Mapping
 
+from modoforge_runtime_protocol.commands import MODELS_PULL
+
 from modoforge_tts_cosyvoice_runtime.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
     UnsupportedOperationError,
 )
+from modoforge_tts_cosyvoice_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_cosyvoice_runtime.runtime import (
     cosyvoice_models_dir,
     cosyvoice_source_root,
     matcha_tts_root,
 )
-from modoforge_tts_cosyvoice_runtime.providers.base import TTSRuntimeProvider
 
 
 class CosyVoiceProvider(TTSRuntimeProvider):
@@ -246,7 +248,7 @@ class CosyVoiceProvider(TTSRuntimeProvider):
             return False, f"cosyvoice not importable: {exc}"
         return True, "cosyvoice AutoModel available"
 
-    def download_model(self, *, model: str, device: str) -> None:
+    def download_model(self, *, model: str) -> None:
         try:
             from modelscope import snapshot_download  # type: ignore
         except ImportError as exc:
@@ -281,8 +283,7 @@ class CosyVoiceProvider(TTSRuntimeProvider):
         if not weights_dir.is_dir():
             raise InvalidArgumentError(
                 f"CosyVoice weights not found under {weights_dir}; "
-                "run `models pull --provider cosyvoice --model "
-                f"{model} --device {device}` first"
+                f"run `{' '.join(MODELS_PULL.argv(provider='cosyvoice', model=model))}` first"
             )
 
         kwargs = {

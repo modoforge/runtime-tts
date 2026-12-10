@@ -6,12 +6,12 @@ import argparse
 import shutil
 import sys
 
-from modoforge_runtime_protocol.tts import voice_descriptor_line
-
-from modoforge_tts_gpt_sovits_runtime.commands._paths import (
+from modoforge_runtime_common.cli_helpers import (
     require_absolute,
     require_file,
 )
+from modoforge_runtime_protocol.tts import voice_descriptor_line
+
 from modoforge_tts_gpt_sovits_runtime.errors import InvalidArgumentError
 from modoforge_tts_gpt_sovits_runtime.runtime import RUNTIME
 

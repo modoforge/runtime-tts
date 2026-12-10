@@ -207,7 +207,7 @@ def test_runtime_server_state_reports_actual_resolved_device(
     runtime_common_path, tmp_path,
 ):
     _reload_runtime_common()
-    from modoforge_runtime_server_common.tts.server import _write_state
+    from modoforge_runtime_server_common.tts.server import _state_store
 
     state_file = tmp_path / "state.json"
     session = types.SimpleNamespace(
@@ -218,13 +218,12 @@ def test_runtime_server_state_reports_actual_resolved_device(
         device="cuda:1",
     )
 
-    _write_state(
-        state_file,
+    _state_store(
         session,
-        {"transport": "tcp", "host": "127.0.0.1", "port": 8123},
+        state_file=state_file,
+        endpoint={"transport": "tcp", "host": "127.0.0.1", "port": 8123},
         parent_pid=123,
-        status="ready",
-    )
+    ).write(status="ready")
 
     payload = json.loads(state_file.read_text(encoding="utf-8"))
     assert payload["device"] is None

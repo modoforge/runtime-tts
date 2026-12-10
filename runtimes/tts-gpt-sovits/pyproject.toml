@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.10,<0.12"]
+build-backend = "uv_build"
 
 [project]
 name = "modoforge-tts-gpt-sovits-runtime"
@@ -10,6 +10,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "ModoForge" }]
 dependencies = [
+    "modoforge-runtime-common==0.1.0",
     "anyio>=4.4",
     "cn2an>=0.5",
     "fastapi>=0.115",
@@ -58,10 +59,5 @@ dependencies = [
 [project.scripts]
 modoforge-tts-gpt-sovits-runtime = "modoforge_tts_gpt_sovits_runtime.cli:main"
 
-[tool.hatch.build.targets.wheel]
-packages = [
-    "src/modoforge_tts_gpt_sovits_runtime",
-    "src/modoforge_runtime_protocol",
-    "src/modoforge_runtime_common",
-    "src/modoforge_runtime_server_common",
-]
+[tool.uv.sources]
+modoforge-runtime-common = { path = "../../runtime-common" }

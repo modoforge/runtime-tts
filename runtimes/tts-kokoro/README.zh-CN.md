@@ -43,7 +43,7 @@ Provider: `kokoro`。
 | `hexgrad/Kokoro-82M` | English-first v1.0 checkpoint，24 kHz 输出。 |
 | `hexgrad/Kokoro-82M-v1.1-zh` | 增加普通话，并使用模型自带 `config.json` vocab map。 |
 
-`models pull --model <id>` 会把原生 `config.json`、`model.pth` 和 `voices/*.pt` 拉取到 `$MODOFORGE_MODELS_DIR/tts_kokoro/<model-stem>/`。`--provider` 默认 `kokoro`，`--device` 默认 `cpu`，因为下载本身不需要 GPU。
+`models pull --model <id>` 会把原生 `config.json`、`model.pth` 和 `voices/*.pt` 拉取到 `$MODOFORGE_MODELS_DIR/tts_kokoro/<model-stem>/`。`--provider` 默认 `kokoro`。下载不接受设备参数，也不需要 GPU。
 
 如果 Hugging Face 需要走代理或镜像，可以设置 `MODOFORGE_HF_ENDPOINT` 或 `HF_ENDPOINT`，例如：
 

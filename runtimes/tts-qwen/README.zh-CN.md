@@ -322,8 +322,9 @@ modoforge-tts-qwen-runtime voices delete --provider qwen --voice speaker-a --voi
 modoforge-tts-qwen-runtime providers list
 modoforge-tts-qwen-runtime doctor
 modoforge-tts-qwen-runtime models pull --provider qwen --model Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
-modoforge-tts-qwen-runtime models prefetch --provider qwen --model Qwen/Qwen3-TTS-12Hz-0.6B-Base
-modoforge-tts-qwen-runtime models prefetch --provider qwen --all
+modoforge-tts-qwen-runtime models pull --provider qwen --model Qwen/Qwen3-TTS-12Hz-0.6B-Base
+modoforge-tts-qwen-runtime models prefetch
+modoforge-tts-qwen-runtime models prefetch --all
 ```
 
 `models pull` 和 `models prefetch` 使用 Hugging Face `snapshot_download`，权重会存放在 `$MODOFORGE_MODELS_DIR/tts_qwen/<repo-id-with-slashes-replaced>`。

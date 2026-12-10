@@ -150,7 +150,7 @@ class ChatterboxProvider(TTSRuntimeProvider):
             return False, f"chatterbox-tts not importable: {exc}"
         return True, "chatterbox available"
 
-    def download_model(self, *, model: str, device: str) -> None:
+    def download_model(self, *, model: str) -> None:
         try:
             from huggingface_hub import snapshot_download  # type: ignore
         except ImportError as exc:
@@ -161,7 +161,6 @@ class ChatterboxProvider(TTSRuntimeProvider):
         target = chatterbox_model_dir(model)
         target.mkdir(parents=True, exist_ok=True)
         snapshot_download(repo_id=spec.repo_id, local_dir=str(target))
-        del device
 
     def _load_engine(
         self,

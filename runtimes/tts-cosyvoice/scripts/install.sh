@@ -59,10 +59,10 @@ runtime_install_dependencies() {
   esac
   installer_venv_pip install --no-build-isolation "openai-whisper==20231117" || return $?
   if [[ "${PROFILE}" == "deepspeed" ]]; then
-    installer_venv_pip install "${PACKAGE_ROOT}[deepspeed]" \
+    installer_venv_pip install "${RUNTIME_COMMON_ROOT}" "${PACKAGE_ROOT}[deepspeed]" \
       "torch==2.3.1" "torchaudio==2.3.1" || return $?
   else
-    installer_venv_pip install "${PACKAGE_ROOT}" \
+    installer_venv_pip install "${RUNTIME_COMMON_ROOT}" "${PACKAGE_ROOT}" \
       "torch==2.3.1" "torchaudio==2.3.1" || return $?
   fi
 }
@@ -83,5 +83,7 @@ runtime_print_summary_extra() {
   echo "  third-party: ${THIRD_PARTY_DIR}"
 }
 
-source "$(dirname "$0")/install-common.sh"
+RUNTIME_COMMON_ROOT="${MODOFORGE_RUNTIME_COMMON_ROOT:-$(dirname "$0")/../../../runtime-common}"
+RUNTIME_COMMON_ROOT="$(cd "${RUNTIME_COMMON_ROOT}" && pwd)"
+source "${RUNTIME_COMMON_ROOT}/scripts/install.sh"
 installer_main "$@"

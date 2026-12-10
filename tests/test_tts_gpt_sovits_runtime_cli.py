@@ -62,7 +62,7 @@ class StubGPTSoVITSProvider(TTSRuntimeProvider):
     def health_check(self):
         return True, "stub ready"
 
-    def download_model(self, *, model, device):
+    def download_model(self, *, model):
         return None
 
 
@@ -230,7 +230,6 @@ class TestModelsPull:
             "models", "pull",
             "--provider", "gpt-sovits",
             "--model", "gpt-sovits-v4",
-            "--device", "cpu",
         ])
         assert rc == 0
 

@@ -8,11 +8,12 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from modoforge_tts_cosyvoice_runtime.commands._kv import parse_kv_pairs
-from modoforge_tts_cosyvoice_runtime.commands._paths import (
+from modoforge_runtime_common.cli_helpers import (
+    parse_kv_pairs,
     require_absolute,
     require_file,
 )
+
 from modoforge_tts_cosyvoice_runtime.errors import InvalidArgumentError
 from modoforge_tts_cosyvoice_runtime.providers import get_tts_provider
 from modoforge_tts_cosyvoice_runtime.runtime import RUNTIME
@@ -48,7 +49,7 @@ def run(args: argparse.Namespace) -> int:
         raise InvalidArgumentError("--trt-concurrent must be greater than 0")
 
     extra_inference_args = parse_kv_pairs(
-        args.extra_inference_args, label="extra-inference-args",
+        args.extra_inference_args, label="--extra-inference-args",
     )
 
     provider = get_tts_provider(args.provider)

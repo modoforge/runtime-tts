@@ -16,11 +16,11 @@ the entry points become importable.
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import shutil
-from typing import Any, Mapping
 import urllib.parse
 import urllib.request
+from pathlib import Path
+from typing import Any, Mapping
 
 from modoforge_tts_gpt_sovits_runtime.errors import (
     InvalidArgumentError,
@@ -28,12 +28,11 @@ from modoforge_tts_gpt_sovits_runtime.errors import (
     ProviderExecutionError,
     UnsupportedOperationError,
 )
+from modoforge_tts_gpt_sovits_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_gpt_sovits_runtime.runtime import (
     gpt_sovits_pretrained_dir,
     gpt_sovits_source_root,
 )
-from modoforge_tts_gpt_sovits_runtime.providers.base import TTSRuntimeProvider
-
 
 # Mapping from public language codes to upstream codes accepted by
 # ``GPT_SoVITS.TTS_infer_pack.TTS``. Upstream codes (``all_zh`` etc.)
@@ -202,14 +201,15 @@ class GPTSoVITSV4Provider(TTSRuntimeProvider):
                 "clone the upstream repo into third_party/GPT-SoVITS"
             )
         try:
-            from GPT_SoVITS.TTS_infer_pack.TTS import TTS  # noqa: F401
-            from GPT_SoVITS.TTS_infer_pack.TTS import TTS_Config  # noqa: F401
+            from GPT_SoVITS.TTS_infer_pack.TTS import (
+                TTS,  # noqa: F401
+                TTS_Config,  # noqa: F401
+            )
         except ImportError as exc:
             return False, f"GPT-SoVITS not importable: {exc}"
         return True, "gpt-sovits v4 available"
 
-    def download_model(self, *, model: str, device: str) -> None:
-        del device
+    def download_model(self, *, model: str) -> None:
         if model != "gpt-sovits-v4":
             raise InvalidArgumentError(
                 f"unsupported gpt-sovits model: {model!r}; expected 'gpt-sovits-v4'"

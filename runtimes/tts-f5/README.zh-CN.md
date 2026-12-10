@@ -137,7 +137,7 @@ F5-TTS 是 **flow-matching zero-shot voice cloning** 模型。宿主不需要训
 ## Model download and cache
 
 ```bash
-modoforge-tts-f5-runtime models pull --provider f5-tts --model F5TTS_v1_Base --device cuda
+modoforge-tts-f5-runtime models pull --provider f5-tts --model F5TTS_v1_Base
 modoforge-tts-f5-runtime doctor      --provider f5-tts
 modoforge-tts-f5-runtime providers list
 ```

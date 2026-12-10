@@ -53,5 +53,5 @@ class TTSRuntimeProvider(ABC):
         ...
 
     @abstractmethod
-    def download_model(self, *, model: str, device: str) -> None:
+    def download_model(self, *, model: str) -> None:
         ...

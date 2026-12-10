@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.10,<0.12"]
+build-backend = "uv_build"
 
 [project]
 name = "modoforge-tts-kokoro-runtime"
@@ -10,6 +10,7 @@ requires-python = ">=3.10,<3.13"
 license = { text = "Apache-2.0" }
 authors = [{ name = "ModoForge" }]
 dependencies = [
+    "modoforge-runtime-common==0.1.0",
     "anyio>=4.4",
     "espeakng-loader>=0.2.4,<1",
     "fastapi>=0.115",
@@ -29,10 +30,5 @@ dependencies = [
 [project.scripts]
 modoforge-tts-kokoro-runtime = "modoforge_tts_kokoro_runtime.cli:main"
 
-[tool.hatch.build.targets.wheel]
-packages = [
-    "src/modoforge_tts_kokoro_runtime",
-    "src/modoforge_runtime_protocol",
-    "src/modoforge_runtime_common",
-    "src/modoforge_runtime_server_common",
-]
+[tool.uv.sources]
+modoforge-runtime-common = { path = "../../runtime-common" }

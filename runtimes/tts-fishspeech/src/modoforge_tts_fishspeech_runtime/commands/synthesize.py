@@ -9,15 +9,15 @@ from __future__ import annotations
 import argparse
 from typing import Any
 
-from modoforge_runtime_common.params import dest_of
-from modoforge_tts_fishspeech_runtime.commands._paths import (
+from modoforge_runtime_common.cli_helpers import (
     require_absolute,
     require_file,
 )
+from modoforge_runtime_common.params import dest_of
+
 from modoforge_tts_fishspeech_runtime.errors import InvalidArgumentError
 from modoforge_tts_fishspeech_runtime.providers import get_tts_provider
 from modoforge_tts_fishspeech_runtime.runtime import RUNTIME
-
 
 _LOAD_OPTION_KEYS = {"compile", "fp16", "decoder_config_name"}
 
