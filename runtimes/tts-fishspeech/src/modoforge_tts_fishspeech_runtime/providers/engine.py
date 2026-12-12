@@ -1,22 +1,19 @@
-"""Fish Speech provider — high-quality multilingual zero-shot cloning.
+"""Fish Speech 3.0 provider — coexisting S2-Pro and Drama 3 zero-shot TTS.
 
-This module wraps the upstream `fish-speech` (a.k.a. *OpenAudio S1*) inference
-stack so the runtime CLI can stay decoupled from the heavy ML deps. We follow
-the exact loading / serving pattern that ``tools/run_webui.py`` and
-``tools/server/model_manager.py`` use upstream:
+This module wraps the upstream ``fish-speech`` 3.0 inference stack following
+the exact loading / serving pattern used by ``tools/server/model_manager.py``:
 
-1. ``launch_thread_safe_queue`` – background worker that owns the LLaMA-style
-   text-to-semantic model.
-2. ``load_decoder_model`` – DAC codec (``codec.pth``) used to decode VQ tokens
-   back to waveform.
-3. ``TTSInferenceEngine(llama_queue, decoder_model, precision, compile)`` –
-   thin facade used to consume ``ServeTTSRequest`` and emit ``InferenceResult``
-   chunks.
-
-We also accept and forward fish-speech-specific knobs (``top_p``, ``temperature``,
-``chunk_length``, ``seed``, ``reference_id``, ``use_memory_cache``, ``compile``,
-``fp16`` …) via the ``engine_options`` dict so the CLI can expose them as
-first-class arguments.
+1. Detect model family from ``config.json`` via ``is_fish_omni_checkpoint``
+   (``"drama3"`` for ``fishaudio/drama-3``, ``"s2"`` for ``fishaudio/s2-pro``).
+2. Resolve the shared DAC codec path via ``resolve_codec_path`` (falling back
+   to sibling ``s2-pro/codec.pth`` when a Drama 3 directory omits it).
+3. ``launch_thread_safe_queue`` – background worker owning the text-to-semantic
+   model (multi-GPU-capable for Drama 3, single-device for S2-Pro).
+4. ``load_codec_model`` (Drama 3) or ``load_decoder_model`` (S2-Pro) – DAC
+   codec used to decode VQ tokens back to waveform.
+5. ``TTSInferenceEngine(llama_queue, decoder_model, precision, compile,
+   model_family=...)`` – facade consuming ``ServeTTSRequest`` and yielding
+   ``InferenceResult`` chunks.
 """
 
 from __future__ import annotations
@@ -26,20 +23,27 @@ from typing import Any
 
 from modoforge_runtime_protocol.commands import MODELS_PULL
 
-from modoforge_tts_fishspeech_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
 )
-from modoforge_tts_fishspeech_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_fishspeech_runtime.runtime import fishspeech_model_dir
 
+_STARTUP_ONLY_KEYS = (
+    "precision",
+    "fp16",
+    "compile",
+    "decoder_config_name",
+    "reference_sampling",
+)
 
-class FishSpeechProvider(TTSRuntimeProvider):
+
+class FishSpeechProvider:
     name = "fishspeech"
 
     def __init__(self) -> None:
-        self._engine_bundle: tuple[Any, int] | None = None
+        self._engine_bundle: tuple[Any, int, str, str | None] | None = None
 
     def preload(
         self,
@@ -51,6 +55,9 @@ class FishSpeechProvider(TTSRuntimeProvider):
         precision_kind = str(load_options.get("precision") or "").lower() or (
             "half" if bool(load_options.get("fp16", False)) else "bfloat16"
         )
+        reference_sampling = load_options.get("reference_sampling")
+        if reference_sampling is not None:
+            reference_sampling = str(reference_sampling)
         self._engine_bundle = self._load_engine(
             model=model,
             device=device,
@@ -59,6 +66,7 @@ class FishSpeechProvider(TTSRuntimeProvider):
             decoder_config_name=str(
                 load_options.get("decoder_config_name", "modded_dac_vq")
             ),
+            reference_sampling=reference_sampling,
         )
 
     def synthesize(
@@ -82,12 +90,17 @@ class FishSpeechProvider(TTSRuntimeProvider):
                 "--reference-audio and --reference-text"
             )
 
-        for key in ("precision", "fp16", "compile", "decoder_config_name"):
+        for key in _STARTUP_ONLY_KEYS:
             if key in opts:
                 raise InvalidArgumentError(
                     f"{key!r} is a startup load option, not a synthesize option"
                 )
-        engine, engine_sr = self._require_engine()
+        engine, engine_sr, model_family, reference_sampling = self._require_engine()
+        self._validate_inference_options(
+            opts,
+            model_family=model_family,
+            reference_sampling=reference_sampling,
+        )
 
         try:
             audio = self._run_inference(
@@ -107,7 +120,7 @@ class FishSpeechProvider(TTSRuntimeProvider):
         output.parent.mkdir(parents=True, exist_ok=True)
         self._write_wav(audio, output, sample_rate=sr)
 
-    def _require_engine(self) -> tuple[Any, int]:
+    def _require_engine(self) -> tuple[Any, int, str, str | None]:
         if self._engine_bundle is None:
             raise ProviderExecutionError("FishSpeechProvider.preload() was not called")
         return self._engine_bundle
@@ -119,20 +132,25 @@ class FishSpeechProvider(TTSRuntimeProvider):
             from fish_speech.models.dac.inference import (  # type: ignore  # noqa: F401
                 load_model as load_decoder_model,
             )
+            from fish_speech.models.text2semantic.fish_omni.model import (  # type: ignore  # noqa: F401
+                is_fish_omni_checkpoint,
+            )
             from fish_speech.models.text2semantic.inference import (  # type: ignore  # noqa: F401
                 launch_thread_safe_queue,
+                load_codec_model,
+                resolve_codec_path,
             )
             from fish_speech.utils.schema import ServeTTSRequest  # type: ignore  # noqa: F401
         except ImportError as exc:
             return False, f"fish-speech not importable: {exc}"
-        return True, "fish-speech available"
+        return True, "fish-speech 3.0 available"
 
     def download_model(self, *, model: str) -> None:
         try:
             from huggingface_hub import snapshot_download  # type: ignore
         except ImportError as exc:
             raise MissingDependencyError(
-                "huggingface-hub is not installed; install with extras [fishspeech]"
+                "huggingface-hub is not installed; install the tts-fishspeech runtime dependencies"
             ) from exc
         target = fishspeech_model_dir(model)
         target.mkdir(parents=True, exist_ok=True)
@@ -148,7 +166,8 @@ class FishSpeechProvider(TTSRuntimeProvider):
         precision_kind: str,
         compile_flag: bool,
         decoder_config_name: str,
-    ):
+        reference_sampling: str | None = None,
+    ) -> tuple[Any, int, str, str | None]:
         try:
             import torch  # type: ignore
             from fish_speech.inference_engine import TTSInferenceEngine  # type: ignore
@@ -160,7 +179,7 @@ class FishSpeechProvider(TTSRuntimeProvider):
             )
         except ImportError as exc:
             raise MissingDependencyError(
-                "fish-speech is not importable; install with extras [fishspeech]"
+                "fish-speech is not importable; install the tts-fishspeech runtime dependencies"
             ) from exc
 
         local_dir = fishspeech_model_dir(model)
@@ -169,38 +188,119 @@ class FishSpeechProvider(TTSRuntimeProvider):
                 f"fish-speech weights not found under {local_dir}; "
                 f"run `{' '.join(MODELS_PULL.argv(provider='fishspeech', model=model))}`"
             )
-        codec_path = local_dir / "codec.pth"
-        if not codec_path.is_file():
-            raise InvalidArgumentError(
-                f"fish-speech codec checkpoint missing: {codec_path}"
+
+        try:
+            from fish_speech.models.text2semantic.fish_omni.generate import (  # type: ignore
+                resolve_drama3_devices,
+                resolve_drama3_dtype,
             )
+            from fish_speech.models.text2semantic.fish_omni.model import (  # type: ignore
+                is_fish_omni_checkpoint,
+            )
+            from fish_speech.models.text2semantic.inference import (  # type: ignore
+                load_codec_model,
+                resolve_codec_path,
+            )
+        except ImportError as exc:
+            raise MissingDependencyError(
+                "fish-speech 3.0 modules are not importable; upgrade fish-speech"
+            ) from exc
+
+        model_family = "drama3" if is_fish_omni_checkpoint(local_dir) else "s2"
+        if reference_sampling is not None and model_family != "drama3":
+            raise InvalidArgumentError(
+                "--reference-sampling requires a Drama 3 checkpoint"
+            )
+
+        try:
+            codec_path = resolve_codec_path(local_dir)
+        except FileNotFoundError as exc:
+            raise InvalidArgumentError(
+                f"fish-speech codec checkpoint missing: {exc}"
+            ) from exc
 
         device_kind = self._normalize_device(device, torch=torch)
         precision = torch.half if precision_kind == "half" else torch.bfloat16
 
+        if model_family == "drama3":
+            if compile_flag:
+                raise InvalidArgumentError("Drama 3 does not support --compile")
+            if not self._is_cuda_device_spec(device_kind):
+                raise InvalidArgumentError(
+                    "Drama 3 requires NVIDIA CUDA GPU(s); CPU and MPS are not supported"
+                )
+            try:
+                devices, tower_device = resolve_drama3_devices(device_kind)
+                precision = resolve_drama3_dtype(precision, [*devices, tower_device])
+            except (RuntimeError, ValueError) as exc:
+                raise InvalidArgumentError(str(exc)) from exc
+            llama_device = device_kind
+            decoder_device = tower_device
+        else:
+            llama_device = device_kind
+            decoder_device = device_kind
+
         llama_queue = launch_thread_safe_queue(
             checkpoint_path=str(local_dir),
-            device=device_kind,
+            device=llama_device,
             precision=precision,
             compile=compile_flag,
+            reference_sampling=reference_sampling,
         )
-        decoder_model = load_decoder_model(
-            config_name=decoder_config_name,
-            checkpoint_path=str(codec_path),
-            device=device_kind,
-        )
+        if model_family == "drama3":
+            decoder_model = load_codec_model(str(codec_path), decoder_device, precision)
+        else:
+            decoder_model = load_decoder_model(
+                config_name=decoder_config_name,
+                checkpoint_path=str(codec_path),
+                device=decoder_device,
+            )
         engine = TTSInferenceEngine(
             llama_queue=llama_queue,
             decoder_model=decoder_model,
             precision=precision,
             compile=compile_flag,
+            model_family=model_family,
         )
         engine_sr = getattr(decoder_model, "sample_rate", None)
         if engine_sr is None and hasattr(decoder_model, "spec_transform"):
             engine_sr = decoder_model.spec_transform.sample_rate
         engine_sr = int(engine_sr) if engine_sr else 44100
 
-        return (engine, engine_sr)
+        return (engine, engine_sr, model_family, reference_sampling)
+
+    @staticmethod
+    def _is_cuda_device_spec(device_spec: str) -> bool:
+        parts = [part.strip() for part in device_spec.split(",") if part.strip()]
+        return bool(parts) and all(
+            part == "cuda" or part.startswith("cuda:") for part in parts
+        )
+
+    @staticmethod
+    def _validate_inference_options(
+        opts: dict[str, Any],
+        *,
+        model_family: str,
+        reference_sampling: str | None,
+    ) -> None:
+        if opts.get("single_chunk") and model_family != "drama3":
+            raise InvalidArgumentError("--single-chunk is supported for Drama 3 only")
+        epsilon_cutoff = opts.get("epsilon_cutoff")
+        if epsilon_cutoff is not None:
+            if model_family != "drama3":
+                raise InvalidArgumentError(
+                    "--epsilon-cutoff applies to Drama 3 reference sampling only"
+                )
+            if epsilon_cutoff > 0 and reference_sampling is None:
+                raise InvalidArgumentError(
+                    "--epsilon-cutoff requires --reference-sampling"
+                )
+        if opts.get("top_k") == 0 and (
+            model_family != "drama3" or reference_sampling is None
+        ):
+            raise InvalidArgumentError(
+                "--top-k 0 requires a Drama 3 checkpoint with --reference-sampling"
+            )
 
     @staticmethod
     def _normalize_device(device: str, *, torch) -> str:
@@ -236,7 +336,6 @@ class FishSpeechProvider(TTSRuntimeProvider):
                 ServeReferenceAudio(audio=audio_bytes, text=reference_text),
             ]
 
-        # Pull supported ServeTTSRequest knobs out of ``opts``.
         request_kwargs: dict[str, Any] = {
             "text": text,
             "references": references,
@@ -247,9 +346,12 @@ class FishSpeechProvider(TTSRuntimeProvider):
         for key in (
             "max_new_tokens",
             "chunk_length",
+            "single_chunk",
             "top_p",
+            "top_k",
             "repetition_penalty",
             "temperature",
+            "epsilon_cutoff",
             "seed",
             "use_memory_cache",
             "normalize",

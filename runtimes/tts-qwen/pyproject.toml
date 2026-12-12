@@ -30,5 +30,44 @@ dependencies = [
 [project.scripts]
 modoforge-tts-qwen-runtime = "modoforge_tts_qwen_runtime.cli:main"
 
+[project.optional-dependencies]
+flash-attn-cu124 = [
+    "flash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1%2Bcu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl#sha256=ffe17686fa1a0f288de9eae7c32af209d32a27b037ef28614f042b377af5b15a ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.10'",
+]
+
 [tool.uv.sources]
 modoforge-runtime-common = { path = "../../runtime-common" }
+
+[tool.modoforge.runtime]
+schema-version = 1
+display-name = "Qwen TTS"
+core-dependencies = ["qwen-tts", "torch", "torchaudio"]
+default-python = "3.12"
+profiles = ["cpu", "cuda"]
+
+[tool.modoforge.runtime.models]
+download-dirs = ["./", "./_cache/huggingface/hub", "./_cache/torch"]
+
+[tool.modoforge.runtime.cuda]
+profiles = ["cuda"]
+tags = ["cu124", "cu128"]
+default-tag = "cu124"
+
+[tool.modoforge.runtime.pytorch]
+default = ["torch==2.6.0", "torchaudio==2.6.0"]
+cu128 = ["torch==2.7.0", "torchaudio==2.7.0"]
+
+[tool.modoforge.runtime.apt]
+runtime = ["sox", "libsox-fmt-all", "libsndfile1"]
+
+[[tool.modoforge.runtime.images]]
+profile = "cpu"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.6.0-py3.11-cpu-ffmpeg6.1.6"
+
+[[tool.modoforge.runtime.images]]
+profile = "cuda"
+cuda-tag = "cu124"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.6.0-py3.10-cu124-ffmpeg6.1.6"
+extras = ["flash-attn-cu124"]

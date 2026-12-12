@@ -10,17 +10,16 @@ from typing import Any, Mapping
 
 from modoforge_runtime_protocol.commands import MODELS_PULL
 
-from modoforge_tts_qwen_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
 )
 from modoforge_tts_qwen_runtime.manifest import CUSTOM_VOICE_SPEAKERS
-from modoforge_tts_qwen_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_qwen_runtime.runtime import qwen_model_dir
 
 
-class QwenProvider(TTSRuntimeProvider):
+class QwenProvider:
     name = "qwen"
 
     def __init__(self) -> None:

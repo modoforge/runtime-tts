@@ -6,12 +6,11 @@ import os
 from pathlib import Path
 from typing import Any, Mapping
 
-from modoforge_tts_f5_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
 )
-from modoforge_tts_f5_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_f5_runtime.runtime import f5_model_dir
 
 # Keys forwarded to f5_tts.api.F5TTS.__init__ (see upstream api.py).
@@ -37,7 +36,7 @@ _INFER_KEYS: tuple[str, ...] = (
 )
 
 
-class F5TTSProvider(TTSRuntimeProvider):
+class F5TTSProvider:
     name = "f5-tts"
 
     def __init__(self) -> None:

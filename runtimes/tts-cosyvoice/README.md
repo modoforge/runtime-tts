@@ -37,10 +37,10 @@ explicit CLI contract.
 Install:
 
 ```bash
-runtimes/tts-cosyvoice/scripts/install.sh cpu
-runtimes/tts-cosyvoice/scripts/install.sh cuda --cuda cu121
-runtimes/tts-cosyvoice/scripts/install.sh apple-silicon
-runtimes/tts-cosyvoice/scripts/install.sh deepspeed --cuda cu121
+runtimes/tts-cosyvoice/scripts/install/install.sh cpu
+runtimes/tts-cosyvoice/scripts/install/install.sh cuda --cuda cu121
+runtimes/tts-cosyvoice/scripts/install/install.sh apple-silicon
+runtimes/tts-cosyvoice/scripts/install/install.sh deepspeed --cuda cu121
 ```
 
 Each profile lives under
@@ -52,6 +52,8 @@ profiles expose the same CLI contract.
 runtimes. It selects the PyTorch wheel index before installing the runtime
 extra. Because CosyVoice currently pins `torch==2.3.1` / `torchaudio==2.3.1`,
 the default CUDA tag is `cu121`.
+On Linux x86-64, `cu121` also selects Microsoft's CUDA 12 build of ONNX
+Runtime 1.18.0. The `cu118` profile uses the CUDA 11 wheel from PyPI.
 
 ## Provider and models
 
@@ -116,7 +118,7 @@ Optional extras follow upstream too:
 
 | Extra        | Purpose                                                       |
 | ------------ | ------------------------------------------------------------- |
-| `cosyvoice`  | Required inference deps (always installed by `scripts/install.sh`) |
+| `cosyvoice`  | Required inference deps (always installed by `scripts/install/install.sh`) |
 | `deepspeed`  | Linux + CUDA accelerator (`deepspeed==0.15.1`)                |
 | `trt`        | TensorRT-LLM acceleration (`tensorrt-cu12==10.13.3.9`, Linux) |
 | `server`     | Upstream FastAPI/Gradio demo packages — **not used** by this runtime |
@@ -132,13 +134,13 @@ checked out under `<install_root>/third_party/`:
   Matcha-TTS/       # https://github.com/shivammehta25/Matcha-TTS
 ```
 
-`scripts/install.sh` clones these repositories automatically when they are
+`scripts/install/install.sh` clones these repositories automatically when they are
 missing. If GitHub is blocked or slow, set `MODOFORGE_GITHUB_MIRROR` to route
 the clone through a mirror, for example:
 
 ```bash
 MODOFORGE_GITHUB_MIRROR=https://gh-proxy.com/ \
-  runtimes/tts-cosyvoice/scripts/install.sh cuda --cuda cu121
+  runtimes/tts-cosyvoice/scripts/install/install.sh cuda --cuda cu121
 ```
 
 The Docker images clone the same sources automatically at build time.

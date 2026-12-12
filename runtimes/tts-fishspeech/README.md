@@ -4,30 +4,39 @@
 
 ## Overview
 
-Standalone [Fish Speech](https://github.com/fishaudio/fish-speech) (a.k.a.
-**OpenAudio S1 / S1-mini**) TTS runtime for ModoForge. Provides high-quality
-multilingual zero-shot voice cloning with a stable CLI surface that mirrors
-fish-speech's `ServeTTSRequest` schema.
+Standalone [Fish Speech 3.0](https://github.com/fishaudio/fish-speech)
+(**S2-Pro** and **Drama 3**) TTS runtime for ModoForge. Provides high-quality
+multilingual zero-shot voice cloning, inline natural-language instructions,
+and multi-speaker generation with a stable CLI surface mirroring fish-speech's
+`ServeTTSRequest` schema.
 
 ## Profiles
 
-| Profile | Backend                       |
-| ------- | ----------------------------- |
-| `cpu`   | CPU torch                     |
-| `cuda`  | CUDA torch (`--cuda <tag>`)   |
+| Profile | Backend                       | Supported models |
+| ------- | ----------------------------- | ---------------- |
+| `cpu`   | CPU torch                     | `fishaudio/s2-pro` |
+| `cuda`  | CUDA torch (`--cuda <tag>`)   | `fishaudio/s2-pro`, `fishaudio/drama-3` |
 
 ```bash
-runtimes/tts-fishspeech/scripts/install.sh cpu
-runtimes/tts-fishspeech/scripts/install.sh cuda --cuda cu128
+runtimes/tts-fishspeech/scripts/install/install.sh cpu
+runtimes/tts-fishspeech/scripts/install/install.sh cuda --cuda cu128
 ```
 
-> `fish-speech` itself is **not** published on PyPI. The `[fishspeech]` extra in
-> [pyproject.toml](pyproject.toml) installs it directly from
-> `git+https://github.com/fishaudio/fish-speech.git@e5e292632cb1` for reproducible builds.
+> `fish-speech` itself is **not** published on PyPI. [pyproject.toml](pyproject.toml)
+> installs upstream 3.0 directly from
+> `git+https://github.com/fishaudio/fish-speech.git@0f8a12e8a651062fdee9c33a894bdccd3a8513f1`,
+> and pins `descript-audiotools` to upstream `0.7.4`
+> (`git+https://github.com/descriptinc/audiotools.git@ffe03e96b4d2dfb3ddecad289a6a95a7e96cc8c6`)
+> with `protobuf>=4.25.1,<5` and [constraints.txt](constraints.txt) so standard
+> `pip` resolves the dependency graph and passes `pip check` without `uv`
+> overrides.
 
-The CUDA profile follows upstream fish-speech 2.x, which pins `torch==2.8.0`.
-Use `cu128` by default; `cu126` and `cu129` are also accepted. Older tags such
-as `cu124`, `cu121`, or `cu118` do not publish torch 2.8 wheels.
+The CUDA profile follows upstream fish-speech 3.0, which pins `torch==2.8.0`
+and `torchaudio==2.8.0`. Use `cu128` by default; `cu126` and `cu129` are also
+accepted. Older tags such as `cu124`, `cu121`, or `cu118` do not publish
+torch 2.8 wheels. Image variants reuse
+`ghcr.io/modoforge/runtime-base:torch2.8.0-py3.10-cpu-ffmpeg6.1.6` and
+`ghcr.io/modoforge/runtime-base:torch2.8.0-py3.10-cu128-ffmpeg6.1.6`.
 
 Upstream fish-speech depends on PyAudio. On Linux/macOS, PyAudio needs the
 PortAudio headers while pip builds its wheel. Install the system package first:
@@ -41,31 +50,30 @@ Provider: `fishspeech`.
 
 ### Supported models
 
-| Model                            | Status      | Notes                                            |
-| -------------------------------- | ----------- | ------------------------------------------------ |
-| `fishaudio/openaudio-s1-mini`    | recommended | Latest OpenAudio S1-mini release; default.       |
-| `fishaudio/fish-speech-1.5`      | supported   | Previous-generation high-quality model.          |
-| `fishaudio/s1-mini`              | supported   | S1-mini preview snapshot.                        |
+| Model                 | Family              | Status      | Notes |
+| --------------------- | ------------------- | ----------- | ----- |
+| `fishaudio/s2-pro`    | `fishspeech.s2`     | recommended | 4B Dual-AR model (~10.3 GB); default. Runs on CPU, MPS, or ≥24 GB GPU. |
+| `fishaudio/drama-3`   | `fishspeech.drama3` | supported   | 35B-A3B MoE FP8 flagship (~38.7 GB) for multi-speaker / long-form / editing. Requires ≥48 GB NVIDIA CUDA GPU(s); no CPU, MPS, or `--compile`. |
 
 Pull weights into the runtime's model cache:
 
 ```bash
 modoforge-tts-fishspeech-runtime models pull \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini
+  --model fishaudio/s2-pro
 ```
 
 The snapshot is downloaded into
-`$MODOFORGE_MODELS_DIR/tts_fishspeech/<model_basename>/` and must contain
-`codec.pth` (the DAC decoder) plus the LLaMA-style text-to-semantic checkpoint.
+`$MODOFORGE_MODELS_DIR/tts_fishspeech/<model_basename>/`. Drama 3 shares the
+DAC codec (`codec.pth`) with S2-Pro and falls back to `s2-pro/codec.pth` if
+omitted.
 
 ## Provider/model capability matrix
 
 | Model | Voice presets | Emotion/style presets | Language / generation presets | Runtime knobs |
 | ----- | ------------- | --------------------- | ----------------------------- | ------------- |
-| `fishaudio/openaudio-s1-mini` | No fixed voice list in the runtime. Uses either `--reference-audio` + `--reference-text-file`, or a pre-registered upstream `--reference-id`; `clone` writes a JSON descriptor. | No named emotion enum. Style follows the reference voice. | Multilingual text is supported by the model. | `--reference-id`, `--max-new-tokens` (upstream default `1024`), `--chunk-length` (`100`–`1000`, upstream default `200`), `--top-p` (`0.1`–`1.0`, default `0.8`), `--repetition-penalty` (`0.9`–`2.0`, default `1.1`), `--temperature` (`0.1`–`1.0`, default `0.8`), `--seed`, `--use-memory-cache on|off`, `--normalize/--no-normalize`, `--compile`, `--fp16`, `--decoder-config-name`. |
-| `fishaudio/fish-speech-1.5` | Same reference-audio / `--reference-id` voice surface. | Same: no provider emotion enum; style follows reference voice. | Multilingual model. | Same knobs. |
-| `fishaudio/s1-mini` | Same reference-audio / `--reference-id` voice surface. | Same: no provider emotion enum; style follows reference voice. | Multilingual model. | Same knobs. |
+| `fishaudio/s2-pro` | No fixed voice list in the runtime. Uses either `--reference-audio` + `--reference-text-file`, or a pre-registered upstream `--reference-id`; `clone` writes a JSON descriptor. | Inline natural-language tags (e.g. `[whisper]`, `[excited]`) plus reference voice style. | Multilingual text is supported by the model. | `--reference-id`, `--max-new-tokens` (default `1024`), `--chunk-length` (`100`–`1000`, default `200`), `--top-p` (`0.1`–`1.0`, default `0.7`), `--top-k` (default `30`), `--repetition-penalty` (`0.9`–`2.0`, default `1.2`), `--temperature` (`0.1`–`1.0`, default `0.7`), `--seed`, `--use-memory-cache on|off`, `--normalize/--no-normalize`, `--compile`, `--fp16`, `--decoder-config-name`. |
+| `fishaudio/drama-3` | Same reference-audio / `--reference-id` voice surface, plus multi-speaker `<|speaker:N|>` tags. | Inline natural-language instructions, stronger emotion, local editing and multi-turn revision. | Multilingual model. | Same knobs (except `--compile`), plus Drama 3-only `--single-chunk`, `--reference-sampling argmax|ras`, `--epsilon-cutoff`, and `--top-k 0`. |
 
 ## Voice, style and cloning
 
@@ -86,7 +94,7 @@ synthesize call:
 ```bash
 modoforge-tts-fishspeech-runtime synthesize \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini \
+  --model fishaudio/s2-pro \
   --device cuda \
   --text-file /abs/path/script.txt \
   --output   /abs/path/out.wav \
@@ -106,7 +114,7 @@ that other ModoForge stages can reference by ID:
 ```bash
 modoforge-tts-fishspeech-runtime clone \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini \
+  --model fishaudio/s2-pro \
   --device cuda \
   --reference-audio     /abs/path/speaker.wav \
   --reference-text-file /abs/path/speaker.txt \
@@ -128,7 +136,7 @@ can use it directly:
 ```bash
 modoforge-tts-fishspeech-runtime synthesize \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini \
+  --model fishaudio/s2-pro \
   --device cuda \
   --text-file /abs/path/script.txt \
   --output   /abs/path/out.wav \
@@ -173,7 +181,7 @@ or mux audio:
 ```bash
 modoforge-tts-fishspeech-runtime synthesize-segments \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini \
+  --model fishaudio/s2-pro \
   --device cuda \
   --input-json /abs/dialogue.json \
   --output-dir /abs/dialogue-wavs \
@@ -217,7 +225,7 @@ Example using the engine-specific knobs:
 ```bash
 modoforge-tts-fishspeech-runtime synthesize \
   --provider fishspeech \
-  --model fishaudio/openaudio-s1-mini \
+  --model fishaudio/s2-pro \
   --device cuda \
   --text-file /abs/path/script.txt \
   --output   /abs/path/out.wav \

@@ -4,16 +4,15 @@ from __future__ import annotations
 
 from modoforge_runtime_common.model_command import ModelDownload
 
-from modoforge_tts_kokoro_runtime.errors import InvalidArgumentError
-from modoforge_tts_kokoro_runtime.providers.base import TTSRuntimeProvider
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_tts_kokoro_runtime.providers.kokoro import KokoroProvider
 
-_TTS_PROVIDERS: dict[str, type[TTSRuntimeProvider]] = {
+_TTS_PROVIDERS: dict[str, type[KokoroProvider]] = {
     "kokoro": KokoroProvider,
 }
 
 
-def get_tts_provider(name: str) -> TTSRuntimeProvider:
+def get_tts_provider(name: str) -> KokoroProvider:
     cls = _TTS_PROVIDERS.get(name)
     if cls is None:
         raise InvalidArgumentError(

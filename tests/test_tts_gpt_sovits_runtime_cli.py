@@ -8,10 +8,9 @@ from pathlib import Path
 import pytest
 
 from modoforge_tts_gpt_sovits_runtime import cli, providers
-from modoforge_tts_gpt_sovits_runtime.providers.base import TTSRuntimeProvider
 
 
-class StubGPTSoVITSProvider(TTSRuntimeProvider):
+class StubGPTSoVITSProvider:
     name = "gpt-sovits"
     last_call: dict | None = None
     preload_calls: list[dict] = []
@@ -249,3 +248,10 @@ class TestDoctor:
         assert rc == 0
         out = capsys.readouterr().out
         assert "modoforge-tts-gpt-sovits-runtime" in out
+
+    def test_environment_only_skips_pretrained_weights(self, stub_provider, capsys):
+        assert cli.main(["doctor", "--environment-only"]) == 0
+        out = capsys.readouterr().out
+        assert "models/tts_gpt_sovits/pretrained:" not in out
+        assert "third_party/GPT-SoVITS:" in out
+        assert "tts providers:" in out

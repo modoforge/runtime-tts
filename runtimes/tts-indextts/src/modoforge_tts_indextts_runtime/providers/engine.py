@@ -19,12 +19,11 @@ from typing import Any
 
 from modoforge_runtime_protocol.commands import MODELS_PULL
 
-from modoforge_tts_indextts_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
 )
-from modoforge_tts_indextts_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_indextts_runtime.runtime import indextts_model_dir
 
 # ── Init kwargs accepted by the engine constructors ────────────────────
@@ -66,7 +65,7 @@ _V2_INFER_KEYS = {
 _V1_INFER_KEYS = {"verbose", "max_text_tokens_per_segment"}
 
 
-class IndexTTSProvider(TTSRuntimeProvider):
+class IndexTTSProvider:
     name = "indextts"
 
     def __init__(self) -> None:

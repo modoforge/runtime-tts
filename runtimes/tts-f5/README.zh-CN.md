@@ -14,8 +14,8 @@
 | `cuda`  | CUDA torch（`--cuda <tag>`） |
 
 ```bash
-runtimes/tts-f5/scripts/install.sh cpu
-runtimes/tts-f5/scripts/install.sh cuda --cuda cu124
+runtimes/tts-f5/scripts/install/install.sh cpu
+runtimes/tts-f5/scripts/install/install.sh cuda --cuda cu124
 ```
 
 `[f5]` extra 会安装 `f5-tts>=1.1.21,<2`，并随之引入重型依赖：`torch`、`torchaudio`、`transformers`、`vocos`、`librosa`、`hydra-core`、`torchdiffeq`、`cached_path`、`ema_pytorch`、`x_transformers` 等。

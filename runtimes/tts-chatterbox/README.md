@@ -15,9 +15,9 @@ zero-shot voice cloning with emotion/exaggeration controls.
 | `cuda`  | CUDA torch (`--cuda <tag>`)  |
 
 ```bash
-runtimes/tts-chatterbox/scripts/install.sh cpu
-runtimes/tts-chatterbox/scripts/install.sh cuda                # default cu124
-runtimes/tts-chatterbox/scripts/install.sh cuda --cuda cu126
+runtimes/tts-chatterbox/scripts/install/install.sh cpu
+runtimes/tts-chatterbox/scripts/install/install.sh cuda                # default cu124
+runtimes/tts-chatterbox/scripts/install/install.sh cuda --cuda cu126
 ```
 
 ## Provider and models

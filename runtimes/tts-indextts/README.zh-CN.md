@@ -14,8 +14,8 @@
 | `cuda`  | CUDA torch（`--cuda <tag>`） |
 
 ```bash
-runtimes/tts-indextts/scripts/install.sh cpu
-runtimes/tts-indextts/scripts/install.sh cuda --cuda cu128
+runtimes/tts-indextts/scripts/install/install.sh cpu
+runtimes/tts-indextts/scripts/install/install.sh cuda --cuda cu128
 ```
 
 安装脚本会创建隔离 venv，并直接从上游安装 IndexTTS：`indextts @ git+https://github.com/index-tts/index-tts.git@b5bd6579e3b1`。上游本身 pin 了 `torch==2.8.*` / `transformers==4.52.1`。

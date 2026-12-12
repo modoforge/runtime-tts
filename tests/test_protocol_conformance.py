@@ -155,9 +155,9 @@ def test_providers_download_a_model_without_a_device(runtime_dir: Path, monkeypa
     monkeypatch.syspath_prepend(str(runtime_dir / "src"))
     package = f"modoforge_{runtime_dir.name.replace('-', '_')}_runtime"
     providers = importlib.import_module(f"{package}.providers")
-    base = importlib.import_module(f"{package}.providers.base")
+    assert not (runtime_dir / "src" / package / "providers" / "base.py").exists()
 
-    for provider in (base.TTSRuntimeProvider, *providers._TTS_PROVIDERS.values()):
+    for provider in providers._TTS_PROVIDERS.values():
         parameters = tuple(inspect.signature(provider.download_model).parameters)
         assert parameters[1:] == _download_parameters(runtime_dir), provider
 

@@ -27,15 +27,17 @@
 Install:
 
 ```bash
-runtimes/tts-cosyvoice/scripts/install.sh cpu
-runtimes/tts-cosyvoice/scripts/install.sh cuda --cuda cu121
-runtimes/tts-cosyvoice/scripts/install.sh apple-silicon
-runtimes/tts-cosyvoice/scripts/install.sh deepspeed --cuda cu121
+runtimes/tts-cosyvoice/scripts/install/install.sh cpu
+runtimes/tts-cosyvoice/scripts/install/install.sh cuda --cuda cu121
+runtimes/tts-cosyvoice/scripts/install/install.sh apple-silicon
+runtimes/tts-cosyvoice/scripts/install/install.sh deepspeed --cuda cu121
 ```
 
 每个 profile 位于 `~/.modoforge/runtimes/tts-cosyvoice/<profile>/.venv`，彼此独立。新增 profile 不会修改已有 profile；所有 profile 暴露同一套 CLI 契约。
 
 `--cuda` 与其他 torch-based `tts-*` runtime 保持一致：先按 CUDA tag 选择 PyTorch wheel index，再安装 runtime extra。由于 CosyVoice 当前 pin `torch==2.3.1` / `torchaudio==2.3.1`，默认 CUDA tag 为 `cu121`。
+
+在 Linux x86-64 上，`cu121` 同时选择 Microsoft 发布的 ONNX Runtime 1.18.0 CUDA 12 wheel。`cu118` 使用 PyPI 上的 CUDA 11 wheel。
 
 ## Provider and models
 
@@ -79,7 +81,7 @@ runtimes/tts-cosyvoice/scripts/install.sh deepspeed --cuda cu121
 
 | Extra | 用途 |
 | ----- | ---- |
-| `cosyvoice` | 必需推理依赖（总是由 `scripts/install.sh` 安装）。 |
+| `cosyvoice` | 必需推理依赖（总是由 `scripts/install/install.sh` 安装）。 |
 | `deepspeed` | Linux + CUDA 加速器（`deepspeed==0.15.1`）。 |
 | `trt` | TensorRT-LLM 加速（`tensorrt-cu12==10.13.3.9`，Linux）。 |
 | `server` | 上游 FastAPI/Gradio demo packages；**此 runtime 不使用**。 |
@@ -94,11 +96,11 @@ CosyVoice 及其 `Matcha-TTS` 依赖不在 PyPI 上。二者必须 checkout 到 
   Matcha-TTS/       # https://github.com/shivammehta25/Matcha-TTS
 ```
 
-若目录缺失，`scripts/install.sh` 会自动 clone。GitHub 慢或不通时，可设置 `MODOFORGE_GITHUB_MIRROR` 走镜像，例如：
+若目录缺失，`scripts/install/install.sh` 会自动 clone。GitHub 慢或不通时，可设置 `MODOFORGE_GITHUB_MIRROR` 走镜像，例如：
 
 ```bash
 MODOFORGE_GITHUB_MIRROR=https://gh-proxy.com/ \
-  runtimes/tts-cosyvoice/scripts/install.sh cuda --cuda cu121
+  runtimes/tts-cosyvoice/scripts/install/install.sh cuda --cuda cu121
 ```
 
 Docker image 会在 build 时 clone 同一组源码。

@@ -17,7 +17,7 @@ from modoforge_runtime_common.cli_helpers import (
 )
 from modoforge_runtime_protocol.tts import voice_descriptor_line
 
-from modoforge_tts_f5_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_tts_f5_runtime.runtime import RUNTIME
 
 

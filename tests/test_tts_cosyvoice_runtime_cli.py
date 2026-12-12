@@ -8,10 +8,9 @@ from pathlib import Path
 import pytest
 
 from modoforge_tts_cosyvoice_runtime import cli, providers
-from modoforge_tts_cosyvoice_runtime.providers.base import TTSRuntimeProvider
 
 
-class StubCosyVoiceProvider(TTSRuntimeProvider):
+class StubCosyVoiceProvider:
     name = "cosyvoice"
     last_call: dict | None = None
     preload_calls: list[dict] = []

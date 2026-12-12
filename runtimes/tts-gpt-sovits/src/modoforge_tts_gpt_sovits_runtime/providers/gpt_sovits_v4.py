@@ -22,13 +22,11 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Mapping
 
-from modoforge_tts_gpt_sovits_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
-    UnsupportedOperationError,
 )
-from modoforge_tts_gpt_sovits_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_gpt_sovits_runtime.runtime import (
     gpt_sovits_pretrained_dir,
     gpt_sovits_source_root,
@@ -65,7 +63,7 @@ _V4_BUNDLE_FILES = (
 )
 
 
-class GPTSoVITSV4Provider(TTSRuntimeProvider):
+class GPTSoVITSV4Provider:
     name = "gpt-sovits"
 
     def __init__(self) -> None:
@@ -181,7 +179,7 @@ class GPTSoVITSV4Provider(TTSRuntimeProvider):
                 raise ProviderExecutionError("gpt-sovits produced no audio")
 
             wav = self._concat(chunks)
-        except (InvalidArgumentError, UnsupportedOperationError):
+        except InvalidArgumentError:
             raise
         except Exception as exc:  # noqa: BLE001
             raise ProviderExecutionError(f"gpt-sovits failed: {exc}") from exc

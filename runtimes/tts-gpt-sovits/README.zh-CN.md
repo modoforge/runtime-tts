@@ -23,10 +23,10 @@
 | `apple-silicon` | macOS arm64 torch / MPS。 |
 
 ```bash
-runtimes/tts-gpt-sovits/scripts/install.sh cpu
-runtimes/tts-gpt-sovits/scripts/install.sh cuda --cuda cu121
-runtimes/tts-gpt-sovits/scripts/install.sh cuda --cuda cu124
-runtimes/tts-gpt-sovits/scripts/install.sh apple-silicon
+runtimes/tts-gpt-sovits/scripts/install/install.sh cpu
+runtimes/tts-gpt-sovits/scripts/install/install.sh cuda --cuda cu121
+runtimes/tts-gpt-sovits/scripts/install/install.sh cuda --cuda cu124
+runtimes/tts-gpt-sovits/scripts/install/install.sh apple-silicon
 ```
 
 每个 profile 位于 `~/.modoforge/runtimes/tts-gpt-sovits/<profile>/.venv`，彼此独立。
@@ -98,7 +98,7 @@ modoforge-tts-gpt-sovits-runtime clone \
 
 ## Model sources, weights and cache
 
-GPT-SoVITS 上游未发布到 PyPI。`scripts/install.sh` 会在源码缺失时自动 clone；v4 pretrained bundle 仍需预先放置到本地：
+GPT-SoVITS 上游未发布到 PyPI。`scripts/install/install.sh` 会在源码缺失时自动 clone；v4 pretrained bundle 仍需预先放置到本地：
 
 ```text
 <install_root>/third_party/GPT-SoVITS/        # https://github.com/RVC-Boss/GPT-SoVITS
@@ -110,7 +110,7 @@ GitHub 慢或不通时，可设置 `MODOFORGE_GITHUB_MIRROR` 走镜像，例如�
 
 ```bash
 MODOFORGE_GITHUB_MIRROR=https://gh-proxy.com/ \
-  runtimes/tts-gpt-sovits/scripts/install.sh cuda --cuda cu124
+  runtimes/tts-gpt-sovits/scripts/install/install.sh cuda --cuda cu124
 ```
 
 v4 pretrained bundle 布局严格跟随上游 `pretrained_models` 目录。runtime 会设置 `GPT_SOVITS_PRETRAINED_DIR`，让上游配置（`GPT_SoVITS/configs/tts_infer.yaml`）无需代码 patch 即可解析正确权重。

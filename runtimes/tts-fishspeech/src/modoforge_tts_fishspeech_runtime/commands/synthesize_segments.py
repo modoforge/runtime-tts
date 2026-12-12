@@ -19,7 +19,7 @@ from modoforge_runtime_common.cli_helpers import (
     safe_segment_name,
 )
 
-from modoforge_tts_fishspeech_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_tts_fishspeech_runtime.providers import get_tts_provider
 from modoforge_tts_fishspeech_runtime.runtime import RUNTIME
 
@@ -29,7 +29,7 @@ _ENGINE_KEYS = {
     for spec in RUNTIME.parameters.provider_param_specs("synthesize").values()
     if spec.engine_options_key is not None
 }
-_LOAD_OPTION_KEYS = {"compile", "fp16", "decoder_config_name"}
+_LOAD_OPTION_KEYS = {"compile", "fp16", "decoder_config_name", "reference_sampling"}
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:

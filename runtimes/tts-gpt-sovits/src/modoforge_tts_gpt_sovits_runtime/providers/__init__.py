@@ -4,16 +4,15 @@ from __future__ import annotations
 
 from modoforge_runtime_common.model_command import ModelDownload
 
-from modoforge_tts_gpt_sovits_runtime.errors import InvalidArgumentError
-from modoforge_tts_gpt_sovits_runtime.providers.base import TTSRuntimeProvider
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_tts_gpt_sovits_runtime.providers.gpt_sovits_v4 import GPTSoVITSV4Provider
 
-_TTS_PROVIDERS: dict[str, type[TTSRuntimeProvider]] = {
+_TTS_PROVIDERS: dict[str, type[GPTSoVITSV4Provider]] = {
     "gpt-sovits": GPTSoVITSV4Provider,
 }
 
 
-def get_tts_provider(name: str) -> TTSRuntimeProvider:
+def get_tts_provider(name: str) -> GPTSoVITSV4Provider:
     cls = _TTS_PROVIDERS.get(name)
     if cls is None:
         raise InvalidArgumentError(

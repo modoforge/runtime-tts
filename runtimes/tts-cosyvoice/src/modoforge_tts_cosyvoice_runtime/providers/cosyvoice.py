@@ -15,13 +15,12 @@ from typing import Any, Mapping
 
 from modoforge_runtime_protocol.commands import MODELS_PULL
 
-from modoforge_tts_cosyvoice_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
     UnsupportedOperationError,
 )
-from modoforge_tts_cosyvoice_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_cosyvoice_runtime.runtime import (
     cosyvoice_models_dir,
     cosyvoice_source_root,
@@ -29,7 +28,7 @@ from modoforge_tts_cosyvoice_runtime.runtime import (
 )
 
 
-class CosyVoiceProvider(TTSRuntimeProvider):
+class CosyVoiceProvider:
     name = "cosyvoice"
 
     def __init__(self) -> None:
@@ -197,7 +196,7 @@ class CosyVoiceProvider(TTSRuntimeProvider):
             if not chunks:
                 raise ProviderExecutionError("cosyvoice voice-convert produced no audio")
             wav = self._concat_speech(chunks)
-        except (InvalidArgumentError, UnsupportedOperationError):
+        except InvalidArgumentError:
             raise
         except Exception as exc:  # noqa: BLE001
             raise ProviderExecutionError(f"cosyvoice voice_convert failed: {exc}") from exc

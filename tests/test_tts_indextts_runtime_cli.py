@@ -12,10 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtimes/tts-indextts/src"))
 
 from modoforge_tts_indextts_runtime import cli, providers  # noqa: E402
-from modoforge_tts_indextts_runtime.providers.base import TTSRuntimeProvider  # noqa: E402
 
 
-class StubIndexTTSProvider(TTSRuntimeProvider):
+class StubIndexTTSProvider:
     name = "indextts"
     preload_calls: list[dict] = []
     synthesize_calls: list[dict] = []

@@ -17,8 +17,8 @@ any other tts-* runtime.
 | `cuda`  | CUDA torch (`--cuda <tag>`)   |
 
 ```bash
-runtimes/tts-f5/scripts/install.sh cpu
-runtimes/tts-f5/scripts/install.sh cuda --cuda cu124
+runtimes/tts-f5/scripts/install/install.sh cpu
+runtimes/tts-f5/scripts/install/install.sh cuda --cuda cu124
 ```
 
 The `[f5]` extra pulls in `f5-tts>=1.1.21,<2`, which itself brings the heavy

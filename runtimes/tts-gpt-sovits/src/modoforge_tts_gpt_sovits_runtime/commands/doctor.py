@@ -15,7 +15,7 @@ from modoforge_tts_gpt_sovits_runtime.runtime import (
 from modoforge_tts_gpt_sovits_runtime.providers import get_tts_provider
 
 
-def check_environment(_args: argparse.Namespace) -> None:
+def check_environment(args: argparse.Namespace) -> None:
     print(f"python {sys.version.split()[0]} on {platform.platform()}")
 
     ffmpeg_path = shutil.which("ffmpeg")
@@ -33,7 +33,8 @@ def check_environment(_args: argparse.Namespace) -> None:
         print(f"  unavailable ({exc.__class__.__name__})")
 
     print(f"third_party/GPT-SoVITS: {_dir_status(gpt_sovits_source_root())}")
-    print(f"models/tts_gpt_sovits/pretrained: {_dir_status(gpt_sovits_pretrained_dir())}")
+    if not args.environment_only:
+        print(f"models/tts_gpt_sovits/pretrained: {_dir_status(gpt_sovits_pretrained_dir())}")
     print(f"models dir: {RUNTIME.models_root}")
 
 

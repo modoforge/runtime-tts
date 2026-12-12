@@ -22,28 +22,25 @@ ModoForge 的本地 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 独立运�
 安装：
 
 ```bash
-runtimes/tts-qwen/scripts/install.sh cpu
-runtimes/tts-qwen/scripts/install.sh cuda --cuda cu124
+runtimes/tts-qwen/scripts/install/install.sh cpu
+runtimes/tts-qwen/scripts/install/install.sh cuda --cuda cu124
 ```
 
-CUDA profile 会在匹配的 PyTorch CUDA wheel 安装完成后，用
-`--no-build-isolation` 安装 `flash-attn`。这需要 CUDA toolkit 编译器
+本地 CUDA 安装器会在安装匹配的 PyTorch CUDA wheel 后，用
+`--no-build-isolation` 从源码编译 `flash-attn`。这需要 CUDA toolkit 编译器
 `nvcc` 和 C++ 编译器，只有 NVIDIA driver runtime 不够；安装器会尽量从
 `nvcc` 自动推导 `CUDA_HOME`，也可以手动设置。如需固定版本，可以覆盖包约束：
 
 ```bash
 export CUDA_HOME=/usr/local/cuda-12.4
 export PATH="$CUDA_HOME/bin:$PATH"
-FLASH_ATTN_PACKAGE='flash-attn==2.8.3' runtimes/tts-qwen/scripts/install.sh cuda --cuda cu124
+FLASH_ATTN_PACKAGE='flash-attn==2.8.3' runtimes/tts-qwen/scripts/install/install.sh cuda --cuda cu124
 ```
 
 只有明确接受较慢的 manual PyTorch attention 路径时，才设置
 `MODOFORGE_TTS_QWEN_SKIP_FLASH_ATTN=1` 跳过安装。
 
-如果 pip 长时间停在 `Building wheel for flash-attn`，说明当前 Python / PyTorch /
-CUDA 组合没有匹配的二进制 wheel，正在源码编译。安装器不会设置
-`MAX_JOBS` 或 `NVCC_THREADS`；需要控制编译并行度时由你显式设置，或者跳过
-`flash-attn` 先快速完成安装。
+本地编译可能耗时较长。可以通过 `MAX_JOBS` 和 `NVCC_THREADS` 限制编译并行度。
 
 主 CLI 用法：
 
@@ -86,50 +83,42 @@ ${MODOFORGE_RUNTIMES_DIR:-${MODOFORGE_HOME:-~/.modoforge}/runtimes}/tts-qwen/<pr
 | `transformers` | 由 `qwen-tts` 提供 | 上游 `qwen-tts==0.1.1` pin `transformers==4.57.3`。 |
 | `accelerate` | 由 `qwen-tts` 提供 | 上游 `qwen-tts==0.1.1` pin `accelerate==1.12.0`。 |
 | `torch` / `torchaudio` | 由 profile 预安装 | CPU 使用 PyTorch CPU index；CUDA 使用 `--cuda <tag>` / 对应 PyTorch CUDA index。 |
-| `flash-attn` | 仅 CUDA profile | 在 PyTorch 安装后用 `--no-build-isolation` 安装；需要 CUDA toolkit / `nvcc` 和 C++ 编译器；合成时配合 `--attn-implementation flash_attention_2` 使用更快 attention 路径。 |
+| `flash-attn` | 仅 CUDA profile | cu124 镜像使用官方预编译 wheel。本地安装默认从源码编译，需要 `nvcc` 和 C++ 编译器。 |
 | 音频/运行时依赖 | 由 `qwen-tts` 与系统包提供 | `soundfile`、`librosa`、`sox`、`onnxruntime`、`einops`；Docker 镜像额外安装 `ffmpeg`、`libsndfile1`、`sox`、`libsox-fmt-all`。 |
 
 ## Docker 镜像
 
-Docker 用法与其他本地 TTS runtime 保持一致：镜像 tag 与本地安装 profile 同名。
+在 runtime-tts 仓库根目录初始化 `runtime-common` 子模块后，用 Buildx 构建。
+两个镜像均面向 Linux amd64。cu124 镜像使用 Python 3.10 和 PyTorch 2.6.0（CXX11 ABI 为 0），
+从官方 GitHub Release 下载 `flash-attn==2.7.4.post1` 的预编译 wheel。构建时校验 SHA-256、
+Torch ABI 和 CUDA 扩展导入，任一检查失败都会终止构建。镜像构建无需 GPU 或 `nvcc`。
+本地编译和跳过安装的环境变量只对本地安装器生效。
 
 ```bash
-docker build -f build/images/runtime.dockerfile \
-  --build-arg RUNTIME_NAME=tts-qwen \
-  --build-arg BASE_IMAGE=ghcr.io/modoforge/runtime-base:torch2.6.0-py3.11-cpu-ffmpeg6.1.6 \
-  --build-arg BASE_TAG=torch2.6.0-py3.11-cpu-ffmpeg6.1.6 \
-  --build-arg RUNTIME_PROFILE=cpu \
-  -t modoforge/tts-qwen-runtime:cpu runtimes/tts-qwen
-
-docker build -f build/images/runtime-cuda-toolkit.dockerfile \
-  --build-arg RUNTIME_NAME=tts-qwen \
-  --build-arg BASE_IMAGE=ghcr.io/modoforge/runtime-base:torch2.6.0-py3.10-cu124-ffmpeg6.1.6 \
-  --build-arg BASE_TAG=torch2.6.0-py3.10-cu124-ffmpeg6.1.6 \
-  --build-arg CUDA_TOOLKIT_IMAGE=nvidia/cuda:12.4.1-devel-ubuntu22.04 \
-  --build-arg CUDA_TOOLKIT_SOURCE=/usr/local/cuda-12.4 \
-  -t modoforge/tts-qwen-runtime:cuda runtimes/tts-qwen
+python3 runtime-common/scripts/build_runtime_image.py --repo . --runtime tts-qwen --profile cpu
+python3 runtime-common/scripts/build_runtime_image.py --repo . --runtime tts-qwen --profile cuda
 ```
 
 ```bash
-docker run --rm \
+docker run --rm --platform linux/amd64 \
   -v "$PWD:/work" \
   -v "$HOME/.modoforge/models:/models" \
-  modoforge/tts-qwen-runtime:cpu \
+  ghcr.io/modoforge/tts-qwen-runtime:cpu \
   synthesize --provider qwen \
     --model Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \
     --device cpu --voice Vivian \
-    --text-file /work/in.txt --output /work/out.wav
+    --input "Hello." --output /work/out.wav
 ```
 
 ```bash
-docker run --rm --gpus all \
+docker run --rm --platform linux/amd64 --gpus all \
   -v "$PWD:/work" \
   -v "$HOME/.modoforge/models:/models" \
-  modoforge/tts-qwen-runtime:cuda \
+  ghcr.io/modoforge/tts-qwen-runtime:cu124 \
   synthesize --provider qwen \
     --model Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \
     --device cuda:0 --voice Vivian \
-    --text-file /work/in.txt --output /work/out.wav
+    --input "Hello." --output /work/out.wav
 ```
 
 ## 环境变量

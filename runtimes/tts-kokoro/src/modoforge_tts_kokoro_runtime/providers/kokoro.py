@@ -32,12 +32,11 @@ from typing import Any, Mapping
 
 from modoforge_runtime_protocol.commands import MODELS_PULL
 
-from modoforge_tts_kokoro_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
 )
-from modoforge_tts_kokoro_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_kokoro_runtime.runtime import kokoro_model_dir
 
 _KOKORO_82M_V10_VOICES: tuple[str, ...] = (
@@ -161,7 +160,7 @@ def _quiet_known_upstream_warnings():
         yield
 
 
-class KokoroProvider(TTSRuntimeProvider):
+class KokoroProvider:
     name = "kokoro"
 
     def __init__(self) -> None:

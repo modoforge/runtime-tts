@@ -21,15 +21,15 @@ Requires Python 3.10, 3.11, or 3.12. The upstream native Kokoro package does not
 Install:
 
 ```bash
-runtimes/tts-kokoro/scripts/install.sh cpu
-runtimes/tts-kokoro/scripts/install.sh cuda --cuda cu124
-runtimes/tts-kokoro/scripts/install.sh apple-silicon
+runtimes/tts-kokoro/scripts/install/install.sh cpu
+runtimes/tts-kokoro/scripts/install/install.sh cuda --cuda cu124
+runtimes/tts-kokoro/scripts/install/install.sh apple-silicon
 ```
 
 Override the interpreter when needed:
 
 ```bash
-PYTHON_BIN=/opt/homebrew/bin/python3.12 runtimes/tts-kokoro/scripts/install.sh cpu
+PYTHON_BIN=/opt/homebrew/bin/python3.12 runtimes/tts-kokoro/scripts/install/install.sh cpu
 ```
 
 The default Kokoro install includes `misaki[zh]` and `espeakng-loader`. The latter provides a private `libespeak-ng` and language data inside the runtime venv, so `sudo apt install espeak-ng` and a system executable on `PATH` are not required. `hexgrad/Kokoro-82M-v1.1-zh` text input is phonemised by the native Kokoro pipeline. Custom builds can still override the private assets with `--espeak-lib` and `--espeak-data`.

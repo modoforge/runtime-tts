@@ -32,3 +32,35 @@ modoforge-tts-kokoro-runtime = "modoforge_tts_kokoro_runtime.cli:main"
 
 [tool.uv.sources]
 modoforge-runtime-common = { path = "../../runtime-common" }
+
+[tool.modoforge.runtime]
+schema-version = 1
+display-name = "Kokoro"
+core-dependencies = ["kokoro", "misaki"]
+default-python = "3.12"
+profiles = ["cpu", "cuda", "apple-silicon"]
+
+[tool.modoforge.runtime.models]
+download-dirs = ["./", "./_cache/huggingface/hub"]
+
+[tool.modoforge.runtime.platforms]
+apple-silicon = ["darwin/arm64"]
+
+[tool.modoforge.runtime.cuda]
+profiles = ["cuda"]
+tags = ["cu124", "cu126"]
+default-tag = "cu124"
+
+[tool.modoforge.runtime.pytorch]
+default = ["torch==2.6.0"]
+
+[[tool.modoforge.runtime.images]]
+profile = "cpu"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.6.0-py3.11-cpu-ffmpeg6.1.6"
+
+[[tool.modoforge.runtime.images]]
+profile = "cuda"
+cuda-tag = "cu124"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.6.0-py3.10-cu124-ffmpeg6.1.6"

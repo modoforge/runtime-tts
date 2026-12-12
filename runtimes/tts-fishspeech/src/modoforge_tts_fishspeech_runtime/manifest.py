@@ -1,4 +1,4 @@
-"""Static provider and model-scan declarations."""
+"""Static provider and model-scan declarations for Fish Speech 3.0."""
 
 from __future__ import annotations
 
@@ -8,8 +8,10 @@ from typing import Any
 from modoforge_runtime_common.model_scan import ModelScanRule
 
 
-DEFAULT_MODEL = "fishaudio/openaudio-s1-mini"
-MODEL_FAMILIES: tuple[str, ...] = ()
+DEFAULT_MODEL = "fishaudio/s2-pro"
+MODEL_FAMILY_S2 = "fishspeech.s2"
+MODEL_FAMILY_DRAMA3 = "fishspeech.drama3"
+MODEL_FAMILIES: tuple[str, ...] = (MODEL_FAMILY_S2, MODEL_FAMILY_DRAMA3)
 
 TTS_CAPABILITIES: list[str] = [
     "reference_zero_shot",
@@ -17,8 +19,6 @@ TTS_CAPABILITIES: list[str] = [
     "generation_control",
 ]
 
-# All currently shipped Fish Speech checkpoints expose the same set of
-# upstream knobs; maintain consistency with provider specifications.
 _PER_MODEL_CAPS: list[str] = [
     "reference_zero_shot",
     "style_control",
@@ -43,20 +43,21 @@ PROVIDERS: tuple[dict[str, Any], ...] = (
         "model_families": list(MODEL_FAMILIES),
         "supported_models": (
             {
-                "id": "fishaudio/openaudio-s1-mini",
+                "id": "fishaudio/s2-pro",
+                "model_family": MODEL_FAMILY_S2,
                 "status": "validated",
-                "license": "CC-BY-NC-SA-4.0",
-                "source": "https://huggingface.co/fishaudio/openaudio-s1-mini",
+                "license": "Fish-Audio-Research-License",
+                "source": "https://huggingface.co/fishaudio/s2-pro",
                 "risk_level": "high",
                 "risk_notes": [
-                    "non_commercial_share_alike_license",
+                    "research_license_commercial_review_required",
                     "voice_cloning_consent_required",
                     "reference_voice_library_governance",
                     "dmca_and_local_law_conditions",
                 ],
                 "capabilities": [
-                    "tts", "voice_cloning", "multilingual",
-                    "reference_voice_library",
+                    "tts", "voice_cloning", "multilingual", "multi_speaker",
+                    "inline_instructions", "reference_voice_library",
                 ],
                 "tts_capabilities": list(_PER_MODEL_CAPS),
                 "supported_languages": list(_FISHSPEECH_SUPPORTED_LANGUAGES),
@@ -65,35 +66,23 @@ PROVIDERS: tuple[dict[str, Any], ...] = (
                 "preset_voice_details": [],
             },
             {
-                "id": "fishaudio/fish-speech-1.5",
+                "id": "fishaudio/drama-3",
+                "model_family": MODEL_FAMILY_DRAMA3,
                 "status": "validated",
-                "license": "CC-BY-NC-SA-4.0",
-                "source": "https://huggingface.co/fishaudio/fish-speech-1.5",
+                "license": "Fish-Audio-Community-License-1.0",
+                "source": "https://huggingface.co/fishaudio/drama-3",
                 "risk_level": "high",
                 "risk_notes": [
-                    "non_commercial_share_alike_license",
+                    "community_license_revenue_threshold_and_no_hosted_service",
                     "voice_cloning_consent_required",
-                    "reference_audio_privacy",
-                ],
-                "capabilities": ["tts", "voice_cloning", "multilingual"],
-                "tts_capabilities": list(_PER_MODEL_CAPS),
-                "supported_languages": list(_FISHSPEECH_SUPPORTED_LANGUAGES),
-                "default_language": "en",
-                "preset_voices": [],
-                "preset_voice_details": [],
-            },
-            {
-                "id": "fishaudio/s1-mini",
-                "status": "validated",
-                "license": "CC-BY-NC-SA-4.0",
-                "source": "https://huggingface.co/fishaudio/s1-mini",
-                "risk_level": "high",
-                "risk_notes": [
-                    "non_commercial_share_alike_license",
-                    "voice_cloning_consent_required",
+                    "reference_voice_library_governance",
                     "dmca_and_local_law_conditions",
                 ],
-                "capabilities": ["tts", "voice_cloning", "multilingual"],
+                "capabilities": [
+                    "tts", "voice_cloning", "multilingual", "multi_speaker",
+                    "inline_instructions", "long_form", "local_editing",
+                    "reference_voice_library",
+                ],
                 "tts_capabilities": list(_PER_MODEL_CAPS),
                 "supported_languages": list(_FISHSPEECH_SUPPORTED_LANGUAGES),
                 "default_language": "en",
@@ -119,6 +108,8 @@ def model_scan_rules(root: Path) -> dict[tuple[str, str], ModelScanRule]:
 __all__ = [
     "DEFAULT_MODEL",
     "MODEL_FAMILIES",
+    "MODEL_FAMILY_DRAMA3",
+    "MODEL_FAMILY_S2",
     "PROVIDERS",
     "TTS_CAPABILITIES",
     "model_scan_rules",

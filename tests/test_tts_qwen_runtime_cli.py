@@ -15,10 +15,9 @@ sys.path.insert(0, str(ROOT / "runtimes/tts-qwen/src"))
 
 from modoforge_tts_qwen_runtime import cli, providers
 from modoforge_tts_qwen_runtime.runtime import RUNTIME
-from modoforge_tts_qwen_runtime.providers.base import TTSRuntimeProvider
 
 
-class StubQwenProvider(TTSRuntimeProvider):
+class StubQwenProvider:
     name = "qwen"
     preload_calls: list[dict] = []
     synthesize_calls: list[dict] = []
@@ -101,7 +100,7 @@ def test_runtime_is_assembled_from_modular_declarations():
     assert (package / "manifest.py").is_file()
     assert (package / "runtime.py").is_file()
     assert (package / "device.py").is_file()
-    assert (package / "errors.py").is_file()
+    assert not (package / "errors.py").exists()
     assert not (package / "commands/_params.py").exists()
     assert not (package / "environment.py").exists()
 

@@ -365,6 +365,10 @@ def test_runtime_model_families(runtime_modules):
             "iic/CosyVoice2-0.5B": "cosyvoice.instruct2",
             "iic/CosyVoice-300M-SFT": "cosyvoice.sft",
         },
+        "tts-fishspeech": {
+            "fishaudio/s2-pro": "fishspeech.s2",
+            "fishaudio/drama-3": "fishspeech.drama3",
+        },
     }.get(runtime_dir, {})
     for model_id, family in expected.items():
         assert family_by_model[model_id] == family

@@ -17,12 +17,11 @@ import inspect
 from pathlib import Path
 from typing import Any, Mapping, NamedTuple
 
-from modoforge_tts_chatterbox_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
 )
-from modoforge_tts_chatterbox_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_chatterbox_runtime.runtime import chatterbox_model_dir
 
 
@@ -53,7 +52,7 @@ _MODEL_SPECS = {
 }
 
 
-class ChatterboxProvider(TTSRuntimeProvider):
+class ChatterboxProvider:
     name = "chatterbox"
 
     def __init__(self) -> None:

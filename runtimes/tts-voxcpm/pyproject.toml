@@ -32,3 +32,34 @@ modoforge-tts-voxcpm-runtime = "modoforge_tts_voxcpm_runtime.cli:main"
 
 [tool.uv.sources]
 modoforge-runtime-common = { path = "../../runtime-common" }
+
+[tool.modoforge.runtime]
+schema-version = 1
+display-name = "VoxCPM TTS"
+core-dependencies = ["voxcpm", "torch", "torchaudio", "modelscope"]
+default-python = "3.12"
+profiles = ["cpu", "cuda"]
+
+[tool.modoforge.runtime.models]
+download-dirs = ["./", "./_cache/huggingface/hub", "./_cache/torch"]
+
+[tool.modoforge.runtime.cuda]
+profiles = ["cuda"]
+tags = ["cu121", "cu124", "cu128"]
+default-tag = "cu124"
+
+[tool.modoforge.runtime.pytorch]
+default = ["torch==2.6.0", "torchaudio==2.6.0", "torchcodec==0.2.1"]
+cu121 = ["torch==2.5.1", "torchaudio==2.5.1", "torchcodec==0.1.1"]
+cu128 = ["torch==2.7.1", "torchaudio==2.7.1", "torchcodec==0.5"]
+
+[[tool.modoforge.runtime.images]]
+profile = "cpu"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.6.0-py3.11-cpu-ffmpeg6.1.6"
+
+[[tool.modoforge.runtime.images]]
+profile = "cuda"
+cuda-tag = "cu124"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.6.0-py3.10-cu124-ffmpeg6.1.6"

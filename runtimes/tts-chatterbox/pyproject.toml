@@ -6,7 +6,7 @@ build-backend = "uv_build"
 name = "modoforge-tts-chatterbox-runtime"
 version = "0.1.0"
 description = "Standalone Chatterbox TTS runtime for ModoForge"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.14"
 license = { text = "MIT" }
 authors = [{ name = "ModoForge" }]
 dependencies = [
@@ -30,3 +30,26 @@ modoforge-tts-chatterbox-runtime = "modoforge_tts_chatterbox_runtime.cli:main"
 
 [tool.uv.sources]
 modoforge-runtime-common = { path = "../../runtime-common" }
+
+[tool.modoforge.runtime]
+schema-version = 1
+display-name = "Chatterbox"
+core-dependencies = ["chatterbox-tts"]
+default-python = "3.12"
+profiles = ["cpu", "cuda"]
+
+[tool.modoforge.runtime.models]
+download-dirs = ["./", "./_cache/huggingface/hub", "./_cache/torch"]
+
+[tool.modoforge.runtime.cuda]
+profiles = ["cuda"]
+tags = ["cu124", "cu126"]
+default-tag = "cu124"
+
+[tool.modoforge.runtime.pytorch]
+default = ["torch==2.6.0", "torchaudio==2.6.0"]
+
+[[tool.modoforge.runtime.images]]
+profile = "cpu"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.6.0-py3.11-cpu-ffmpeg6.1.6"

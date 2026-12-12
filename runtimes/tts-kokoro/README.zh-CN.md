@@ -21,15 +21,15 @@
 安装：
 
 ```bash
-runtimes/tts-kokoro/scripts/install.sh cpu
-runtimes/tts-kokoro/scripts/install.sh cuda --cuda cu124
-runtimes/tts-kokoro/scripts/install.sh apple-silicon
+runtimes/tts-kokoro/scripts/install/install.sh cpu
+runtimes/tts-kokoro/scripts/install/install.sh cuda --cuda cu124
+runtimes/tts-kokoro/scripts/install/install.sh apple-silicon
 ```
 
 需要时可以显式指定解释器：
 
 ```bash
-PYTHON_BIN=/opt/homebrew/bin/python3.12 runtimes/tts-kokoro/scripts/install.sh cpu
+PYTHON_BIN=/opt/homebrew/bin/python3.12 runtimes/tts-kokoro/scripts/install/install.sh cpu
 ```
 
 默认 Kokoro 安装包含 `misaki[zh]` 和 `espeakng-loader`。后者在 runtime venv 中提供私有 `libespeak-ng` 及语言数据，不需要 `sudo apt install espeak-ng`，也不依赖系统 `PATH`。`hexgrad/Kokoro-82M-v1.1-zh` 的文本会由原生 Kokoro pipeline 做 phonemize；如需使用自定义构建，仍可通过 `--espeak-lib` 和 `--espeak-data` 覆盖私有资源。

@@ -19,7 +19,7 @@ from modoforge_runtime_common.cli_helpers import (
 )
 from modoforge_runtime_common.params import dest_of
 
-from modoforge_tts_qwen_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_tts_qwen_runtime.param import PROMOTED_GENERATE_KWARGS
 from modoforge_tts_qwen_runtime.providers import get_tts_provider
 from modoforge_tts_qwen_runtime.runtime import RUNTIME

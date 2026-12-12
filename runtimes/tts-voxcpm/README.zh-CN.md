@@ -12,8 +12,8 @@ ModoForge 的本地 [VoxCPM](https://github.com/openbmb/voxcpm) 独立运行时�
 | `cuda` | PyTorch CUDA | NVIDIA GPU 推理。 |
 
 ```bash
-runtimes/tts-voxcpm/scripts/install.sh cpu
-runtimes/tts-voxcpm/scripts/install.sh cuda --cuda cu124
+runtimes/tts-voxcpm/scripts/install/install.sh cpu
+runtimes/tts-voxcpm/scripts/install/install.sh cuda --cuda cu124
 ```
 
 ```bash
@@ -165,18 +165,15 @@ modoforge-tts-voxcpm-runtime models prefetch --provider voxcpm
 
 ## Docker
 
+从 runtime 仓库根目录运行以下命令，并先初始化 `runtime-common` 子模块。
+
 ```bash
-docker build -f build/images/runtime.dockerfile \
-  --build-arg RUNTIME_NAME=tts-voxcpm \
-  --build-arg BASE_IMAGE=ghcr.io/modoforge/runtime-base:torch2.6.0-py3.11-cpu-ffmpeg6.1.6 \
-  --build-arg BASE_TAG=torch2.6.0-py3.11-cpu-ffmpeg6.1.6 \
-  --build-arg RUNTIME_PROFILE=cpu \
-  -t modoforge/tts-voxcpm-runtime:cpu runtimes/tts-voxcpm
+python3 runtime-common/scripts/build_runtime_image.py --repo . --runtime tts-voxcpm --profile cpu
 
 docker run --rm \
   -v "$PWD:/work" \
   -v "$HOME/.modoforge/models:/models" \
-  modoforge/tts-voxcpm-runtime:cpu \
+  ghcr.io/modoforge/tts-voxcpm-runtime:cpu \
   synthesize --provider voxcpm \
     --model openbmb/VoxCPM2 \
     --device cpu --input "Hello from VoxCPM" --output /work/out.wav

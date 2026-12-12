@@ -36,10 +36,10 @@ only through an explicit CLI contract.
 | `apple-silicon` | macOS arm64 torch / MPS                      |
 
 ```bash
-runtimes/tts-gpt-sovits/scripts/install.sh cpu
-runtimes/tts-gpt-sovits/scripts/install.sh cuda --cuda cu121
-runtimes/tts-gpt-sovits/scripts/install.sh cuda --cuda cu124
-runtimes/tts-gpt-sovits/scripts/install.sh apple-silicon
+runtimes/tts-gpt-sovits/scripts/install/install.sh cpu
+runtimes/tts-gpt-sovits/scripts/install/install.sh cuda --cuda cu121
+runtimes/tts-gpt-sovits/scripts/install/install.sh cuda --cuda cu124
+runtimes/tts-gpt-sovits/scripts/install/install.sh apple-silicon
 ```
 
 Each profile lives under
@@ -137,7 +137,7 @@ SoVITS checkpoint and routes through the matching vocoder path.
 
 ## Model sources, weights and cache
 
-GPT-SoVITS upstream is not on PyPI. `scripts/install.sh` clones the source
+GPT-SoVITS upstream is not on PyPI. `scripts/install/install.sh` clones the source
 tree automatically when it is missing. The v4 pretrained bundle must still be
 staged locally:
 
@@ -152,7 +152,7 @@ clone through a mirror, for example:
 
 ```bash
 MODOFORGE_GITHUB_MIRROR=https://gh-proxy.com/ \
-  runtimes/tts-gpt-sovits/scripts/install.sh cuda --cuda cu124
+  runtimes/tts-gpt-sovits/scripts/install/install.sh cuda --cuda cu124
 ```
 
 The v4 pretrained bundle layout follows the upstream `pretrained_models`

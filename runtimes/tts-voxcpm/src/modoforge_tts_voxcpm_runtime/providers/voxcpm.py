@@ -5,16 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Mapping
 
-from modoforge_tts_voxcpm_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,
 )
-from modoforge_tts_voxcpm_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_voxcpm_runtime.runtime import voxcpm_model_dir
 
 
-class VoxCPMProvider(TTSRuntimeProvider):
+class VoxCPMProvider:
     name = "voxcpm"
 
     def __init__(self) -> None:

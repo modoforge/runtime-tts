@@ -11,7 +11,7 @@ from modoforge_runtime_common.cli_helpers import (
 )
 from modoforge_runtime_common.params import dest_of
 
-from modoforge_tts_f5_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_tts_f5_runtime.providers import get_tts_provider
 from modoforge_tts_f5_runtime.providers.engine import _LOAD_KEYS
 from modoforge_tts_f5_runtime.runtime import RUNTIME

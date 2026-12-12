@@ -15,11 +15,7 @@ dependencies = [
     "conformer==0.3.2",
     "diffusers==0.29.0",
     "fastapi>=0.115",
-    "fastapi-cli==0.0.4",
     "gdown==5.1.0",
-    "gradio==5.4.0",
-    "grpcio==1.57.0",
-    "grpcio-tools==1.57.0",
     "hydra-core==1.3.2",
     "HyperPyYAML==1.2.3",
     "inflect==7.3.1",
@@ -30,17 +26,13 @@ dependencies = [
     "networkx==3.1",
     "numpy==1.26.4",
     "omegaconf==2.3.0",
-    "onnx==1.16.0",
-    "onnxruntime-gpu==1.18.0; sys_platform == 'linux'",
-    "onnxruntime==1.18.0; sys_platform == 'darwin' or sys_platform == 'win32'",
+    "onnxruntime-gpu==1.18.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "onnxruntime==1.18.0; sys_platform == 'darwin' or sys_platform == 'win32' or (sys_platform == 'linux' and platform_machine == 'aarch64')",
     "openai-whisper==20231117",
     "protobuf==4.25",
-    "pyarrow==18.1.0",
     "pydantic==2.7.0",
-    "pyworld==0.3.4",
     "rich==13.7.1",
     "soundfile==0.12.1",
-    "tensorboard==2.14.0",
     "torch==2.3.1",
     "torchaudio==2.3.1",
     "tqdm>=4.66",
@@ -56,8 +48,13 @@ dependencies = [
 # runtime dependencies because the shared runtime server is part of the
 # supported surface.
 # Hardware variants are managed via separate venv profiles; CUDA wheel tags are
-# selected by scripts/install.sh cuda --cuda <tag>.
+# selected by scripts/install/install.sh cuda --cuda <tag>.
 [project.optional-dependencies]
+# The PyPI 1.18.0 GPU wheels use CUDA 11. cu121 needs Microsoft's CUDA 12 build.
+onnxruntime-cu121 = [
+    "onnxruntime-gpu @ https://aiinfra.pkgs.visualstudio.com/2692857e-05ef-43b4-ba9c-ccf1c22c437c/_packaging/9387c3aa-d9ad-4513-968c-383f6f7f53b8/pypi/download/onnxruntime-gpu/1.18/onnxruntime_gpu-1.18.0-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=039be9a6b7f71c6739e97eec79f4bf240793a7c0c4108a09e0e1a27b4c33dbca ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.10'",
+    "onnxruntime-gpu @ https://aiinfra.pkgs.visualstudio.com/2692857e-05ef-43b4-ba9c-ccf1c22c437c/_packaging/9387c3aa-d9ad-4513-968c-383f6f7f53b8/pypi/download/onnxruntime-gpu/1.18/onnxruntime_gpu-1.18.0-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=2280f94c6be2717f010a73c30a94c2721af853c6b7110e83afa52d03de6614a8 ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.11'",
+]
 # Optional accelerator. Apple Silicon / CPU-only profiles MUST NOT
 # install this extra.
 deepspeed = [
@@ -74,3 +71,45 @@ modoforge-tts-cosyvoice-runtime = "modoforge_tts_cosyvoice_runtime.cli:main"
 
 [tool.uv.sources]
 modoforge-runtime-common = { path = "../../runtime-common" }
+
+[tool.modoforge.runtime]
+schema-version = 1
+display-name = "CosyVoice"
+core-dependencies = ["torch", "torchaudio", "conformer", "deepspeed", "tensorrt-cu12"]
+default-python = "3.10"
+profiles = ["cpu", "cuda", "apple-silicon", "deepspeed"]
+
+[tool.modoforge.runtime.models]
+download-dirs = ["./", "./_cache/modelscope", "./_cache/torch"]
+
+[tool.modoforge.runtime.platforms]
+apple-silicon = ["darwin/arm64"]
+deepspeed = ["linux"]
+
+[tool.modoforge.runtime.cuda]
+profiles = ["cuda", "deepspeed"]
+tags = ["cu118", "cu121"]
+default-tag = "cu121"
+
+[tool.modoforge.runtime.extras]
+cu121 = ["onnxruntime-cu121"]
+deepspeed = ["deepspeed"]
+
+[tool.modoforge.runtime.pytorch]
+default = ["torch", "torchaudio"]
+cuda = ["torch", "torchaudio", "torchvision==0.18.1"]
+deepspeed = ["torch", "torchaudio", "torchvision==0.18.1"]
+
+[tool.modoforge.runtime.apt]
+build = ["build-essential"]
+
+[[tool.modoforge.runtime.images]]
+profile = "cpu"
+platforms = ["linux/amd64", "linux/arm64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.3.1-py3.10-cpu-ffmpeg6.1.6"
+
+[[tool.modoforge.runtime.images]]
+profile = "cuda"
+cuda-tag = "cu121"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.3.1-py3.10-cu121-ffmpeg6.1.6"

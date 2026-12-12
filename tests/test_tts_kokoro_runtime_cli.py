@@ -14,14 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtimes/tts-kokoro/src"))
 
 from modoforge_tts_kokoro_runtime import cli, providers
-from modoforge_tts_kokoro_runtime.providers.base import TTSRuntimeProvider
 from modoforge_tts_kokoro_runtime.providers.kokoro import (
     KokoroProvider,
     _NativeKokoroEngine,
 )
 
 
-class StubKokoroProvider(TTSRuntimeProvider):
+class StubKokoroProvider:
     name = "kokoro"
     preload_calls: list[dict] = []
     synthesize_calls: list[dict] = []

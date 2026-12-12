@@ -17,8 +17,8 @@ TTS provider with first-class support for **zero-shot voice cloning** and
 | `cuda`  | CUDA torch (`--cuda <tag>`)   |
 
 ```bash
-runtimes/tts-indextts/scripts/install.sh cpu
-runtimes/tts-indextts/scripts/install.sh cuda --cuda cu128
+runtimes/tts-indextts/scripts/install/install.sh cpu
+runtimes/tts-indextts/scripts/install/install.sh cuda --cuda cu128
 ```
 
 The install script provisions an isolated venv and pulls IndexTTS

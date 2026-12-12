@@ -7,26 +7,64 @@ name = "modoforge-tts-fishspeech-runtime"
 version = "0.1.0"
 description = "Standalone Fish Speech TTS runtime for ModoForge"
 requires-python = ">=3.10,<3.13"
-license = { text = "CC-BY-NC-SA-4.0" }
+license = { text = "Fish Audio Community License" }
 authors = [{ name = "ModoForge" }]
 dependencies = [
     "modoforge-runtime-common==0.1.0",
     "anyio>=4.4",
+    "descript-audiotools @ git+https://github.com/descriptinc/audiotools.git@ffe03e96b4d2dfb3ddecad289a6a95a7e96cc8c6",
     "fastapi>=0.115",
-    "fish-speech @ git+https://github.com/fishaudio/fish-speech.git@e5e292632cb1",
-    "numpy>=1.24",
+    "fish-speech @ git+https://github.com/fishaudio/fish-speech.git@0f8a12e8a651062fdee9c33a894bdccd3a8513f1",
+    "numpy>=1.24,<2.3",
+    "protobuf>=4.25.1,<5",
     "pydantic>=2.8",
     "soundfile>=0.12",
     "uvicorn[standard]>=0.30",
 ]
 
-# fish-speech is consumed from upstream source. Upstream 2.x pins its own torch
-# and transformer stack, so keep the runtime dependency to the direct reference
-# only and let pip resolve the upstream dependency set without local torch
-# constraints.
+# fish-speech is consumed from upstream 3.0 (Drama 3 + S2-Pro). Upstream pins
+# torch==2.8.0, torchaudio==2.8.0, transformers==5.19.0, and tokenizers==0.23.2.
+# PyPI's descript-audiotools 0.7.2 pins protobuf<3.20, which conflicts with the
+# modern stack; pinning descript-audiotools to upstream 0.7.4
+# (protobuf>=3.19.6,!=4.24.0,<5.0.0) lets standard pip resolve the dependency
+# graph and pass pip check without uv overrides.
 
 [project.scripts]
 modoforge-tts-fishspeech-runtime = "modoforge_tts_fishspeech_runtime.cli:main"
 
 [tool.uv.sources]
 modoforge-runtime-common = { path = "../../runtime-common" }
+
+[tool.modoforge.runtime]
+schema-version = 1
+display-name = "FishSpeech"
+core-dependencies = ["fish-speech"]
+default-python = "3.12"
+profiles = ["cpu", "cuda"]
+constraints = ["tensorboard<2.21"]
+
+[tool.modoforge.runtime.models]
+download-dirs = ["./", "./_cache/huggingface/hub", "./_cache/torch"]
+
+[tool.modoforge.runtime.cuda]
+profiles = ["cuda"]
+tags = ["cu126", "cu128", "cu129"]
+default-tag = "cu128"
+
+[tool.modoforge.runtime.pytorch]
+default = ["torch==2.8.0", "torchaudio==2.8.0"]
+
+[tool.modoforge.runtime.apt]
+runtime = ["libportaudio2"]
+build = ["build-essential", "portaudio19-dev"]
+
+[[tool.modoforge.runtime.images]]
+profile = "cpu"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.8.0-py3.10-cpu-ffmpeg6.1.6"
+
+[[tool.modoforge.runtime.images]]
+profile = "cuda"
+cuda-tag = "cu128"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.8.0-py3.10-cu128-ffmpeg6.1.6"

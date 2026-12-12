@@ -12,10 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "runtimes/tts-voxcpm/src"))
 
 from modoforge_tts_voxcpm_runtime import cli, providers  # noqa: E402
-from modoforge_tts_voxcpm_runtime.providers.base import TTSRuntimeProvider  # noqa: E402
 
 
-class StubVoxCPMProvider(TTSRuntimeProvider):
+class StubVoxCPMProvider:
     name = "voxcpm"
     preload_calls: list[dict] = []
     synthesize_calls: list[dict] = []

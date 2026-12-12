@@ -24,11 +24,11 @@ The direct main-repo `qwen` provider remains the DashScope/API implementation. U
 Install:
 
 ```bash
-runtimes/tts-qwen/scripts/install.sh cpu
-runtimes/tts-qwen/scripts/install.sh cuda --cuda cu124
+runtimes/tts-qwen/scripts/install/install.sh cpu
+runtimes/tts-qwen/scripts/install/install.sh cuda --cuda cu124
 ```
 
-The CUDA profile also installs `flash-attn` with `--no-build-isolation` after
+The local CUDA installer builds `flash-attn` from source with `--no-build-isolation` after
 the matching PyTorch CUDA wheels are present. This requires the CUDA toolkit
 compiler (`nvcc`) and a C++ compiler, not just the NVIDIA driver runtime; the
 installer discovers `CUDA_HOME` from `nvcc` when possible, or you can set it
@@ -37,17 +37,14 @@ explicitly. Override the package constraint when needed, for example:
 ```bash
 export CUDA_HOME=/usr/local/cuda-12.4
 export PATH="$CUDA_HOME/bin:$PATH"
-FLASH_ATTN_PACKAGE='flash-attn==2.8.3' runtimes/tts-qwen/scripts/install.sh cuda --cuda cu124
+FLASH_ATTN_PACKAGE='flash-attn==2.8.3' runtimes/tts-qwen/scripts/install/install.sh cuda --cuda cu124
 ```
 
 Set `MODOFORGE_TTS_QWEN_SKIP_FLASH_ATTN=1` only when you intentionally want the
 slower manual PyTorch attention path.
 
-If pip stays at `Building wheel for flash-attn` for a long time, it is compiling
-from source because no binary wheel matched the current Python / PyTorch / CUDA
-combination. The installer does not set `MAX_JOBS` or `NVCC_THREADS`; tune them
-explicitly if you want to control build parallelism, or skip `flash-attn` to
-finish installation quickly.
+Local compilation can take a while. Set `MAX_JOBS` and `NVCC_THREADS` to
+limit build parallelism.
 
 Main CLI usage:
 
@@ -91,50 +88,44 @@ The runtime tracks the current public Qwen3-TTS package on PyPI:
 | `transformers` | provided by `qwen-tts` | Upstream `qwen-tts==0.1.1` pins `transformers==4.57.3`. |
 | `accelerate` | provided by `qwen-tts` | Upstream `qwen-tts==0.1.1` pins `accelerate==1.12.0`. |
 | `torch` / `torchaudio` | preinstalled by profile | CPU uses the PyTorch CPU index; CUDA uses `--cuda <tag>` / the matching PyTorch CUDA index. |
-| `flash-attn` | CUDA profile only | Installed after PyTorch with `--no-build-isolation`; requires CUDA toolkit / `nvcc` and a C++ compiler; use `--attn-implementation flash_attention_2` for the faster attention path. |
+| `flash-attn` | CUDA profile only | The cu124 image uses the official wheel. Local installation builds from source by default and requires `nvcc` and a C++ compiler. |
 | Audio/runtime deps | provided by `qwen-tts` and system packages | `soundfile`, `librosa`, `sox`, `onnxruntime`, `einops`; Docker images also install `ffmpeg`, `libsndfile1`, `sox`, and `libsox-fmt-all`. |
 
 ## Docker images
 
-Docker usage follows the other local TTS runtimes: image tags map to the same profile names used by local installs.
+From the runtime-tts repository root with the `runtime-common` submodule
+initialized, build the images with Buildx. Both variants use Linux amd64
+bases. The cu124 image uses Python 3.10 and PyTorch 2.6.0 (CXX11 ABI 0).
+It downloads the official `flash-attn==2.7.4.post1` wheel from GitHub Releases.
+The build checks its SHA-256, the Torch ABI and the CUDA extension import.
+Any failure stops the build. Building the image requires neither a GPU nor
+`nvcc`. The source build and skip settings apply only to local installation.
 
 ```bash
-docker build -f build/images/runtime.dockerfile \
-  --build-arg RUNTIME_NAME=tts-qwen \
-  --build-arg BASE_IMAGE=ghcr.io/modoforge/runtime-base:torch2.6.0-py3.11-cpu-ffmpeg6.1.6 \
-  --build-arg BASE_TAG=torch2.6.0-py3.11-cpu-ffmpeg6.1.6 \
-  --build-arg RUNTIME_PROFILE=cpu \
-  -t modoforge/tts-qwen-runtime:cpu runtimes/tts-qwen
-
-docker build -f build/images/runtime-cuda-toolkit.dockerfile \
-  --build-arg RUNTIME_NAME=tts-qwen \
-  --build-arg BASE_IMAGE=ghcr.io/modoforge/runtime-base:torch2.6.0-py3.10-cu124-ffmpeg6.1.6 \
-  --build-arg BASE_TAG=torch2.6.0-py3.10-cu124-ffmpeg6.1.6 \
-  --build-arg CUDA_TOOLKIT_IMAGE=nvidia/cuda:12.4.1-devel-ubuntu22.04 \
-  --build-arg CUDA_TOOLKIT_SOURCE=/usr/local/cuda-12.4 \
-  -t modoforge/tts-qwen-runtime:cuda runtimes/tts-qwen
+python3 runtime-common/scripts/build_runtime_image.py --repo . --runtime tts-qwen --profile cpu
+python3 runtime-common/scripts/build_runtime_image.py --repo . --runtime tts-qwen --profile cuda
 ```
 
 ```bash
-docker run --rm \
+docker run --rm --platform linux/amd64 \
   -v "$PWD:/work" \
   -v "$HOME/.modoforge/models:/models" \
-  modoforge/tts-qwen-runtime:cpu \
+  ghcr.io/modoforge/tts-qwen-runtime:cpu \
   synthesize --provider qwen \
     --model Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \
     --device cpu --voice Vivian \
-    --text-file /work/in.txt --output /work/out.wav
+    --input "Hello." --output /work/out.wav
 ```
 
 ```bash
-docker run --rm --gpus all \
+docker run --rm --platform linux/amd64 --gpus all \
   -v "$PWD:/work" \
   -v "$HOME/.modoforge/models:/models" \
-  modoforge/tts-qwen-runtime:cuda \
+  ghcr.io/modoforge/tts-qwen-runtime:cu124 \
   synthesize --provider qwen \
     --model Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \
     --device cuda:0 --voice Vivian \
-    --text-file /work/in.txt --output /work/out.wav
+    --input "Hello." --output /work/out.wav
 ```
 
 ## Environment variables
