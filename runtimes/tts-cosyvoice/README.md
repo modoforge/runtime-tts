@@ -110,9 +110,9 @@ inference subset of upstream
 Server/UI packages from upstream (`fastapi`, `gradio`, `uvicorn`, …) are
 intentionally omitted because this runtime exposes only a CLI.
 
-The host installer and image hook install `setuptools<81` before
-`openai-whisper==20231117`. The legacy sdist is then installed without build
-isolation so it can use build tooling that still provides `pkg_resources`.
+`pyproject.toml` pins `openai-whisper==20250625` (standard PEP 517 build) and
+`setuptools<81` so `lightning==2.2.4` and `modelscope==1.20.0` keep runtime
+`pkg_resources` support without a pre-install hook.
 
 Optional extras follow upstream too:
 

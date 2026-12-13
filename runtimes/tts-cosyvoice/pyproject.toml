@@ -26,12 +26,11 @@ dependencies = [
     "networkx==3.1",
     "numpy==1.26.4",
     "omegaconf==2.3.0",
-    "onnxruntime-gpu==1.18.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
-    "onnxruntime==1.18.0; sys_platform == 'darwin' or sys_platform == 'win32' or (sys_platform == 'linux' and platform_machine == 'aarch64')",
-    "openai-whisper==20231117",
+    "openai-whisper==20250625",
     "protobuf==4.25",
     "pydantic==2.7.0",
     "rich==13.7.1",
+    "setuptools<81",
     "soundfile==0.12.1",
     "torch==2.3.1",
     "torchaudio==2.3.1",
@@ -50,10 +49,20 @@ dependencies = [
 # Hardware variants are managed via separate venv profiles; CUDA wheel tags are
 # selected by scripts/install/install.sh cuda --cuda <tag>.
 [project.optional-dependencies]
+onnxruntime-cpu = [
+    "onnxruntime==1.18.0",
+]
 # The PyPI 1.18.0 GPU wheels use CUDA 11. cu121 needs Microsoft's CUDA 12 build.
+# Non-linux/x86_64 hosts fall back to CPU onnxruntime because no official GPU
+# wheel is published for Linux aarch64 or macOS.
+onnxruntime-cu118 = [
+    "onnxruntime-gpu==1.18.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "onnxruntime==1.18.0; sys_platform != 'linux' or platform_machine != 'x86_64'",
+]
 onnxruntime-cu121 = [
     "onnxruntime-gpu @ https://aiinfra.pkgs.visualstudio.com/2692857e-05ef-43b4-ba9c-ccf1c22c437c/_packaging/9387c3aa-d9ad-4513-968c-383f6f7f53b8/pypi/download/onnxruntime-gpu/1.18/onnxruntime_gpu-1.18.0-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=039be9a6b7f71c6739e97eec79f4bf240793a7c0c4108a09e0e1a27b4c33dbca ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.10'",
     "onnxruntime-gpu @ https://aiinfra.pkgs.visualstudio.com/2692857e-05ef-43b4-ba9c-ccf1c22c437c/_packaging/9387c3aa-d9ad-4513-968c-383f6f7f53b8/pypi/download/onnxruntime-gpu/1.18/onnxruntime_gpu-1.18.0-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=2280f94c6be2717f010a73c30a94c2721af853c6b7110e83afa52d03de6614a8 ; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version == '3.11'",
+    "onnxruntime==1.18.0; sys_platform != 'linux' or platform_machine != 'x86_64'",
 ]
 # Optional accelerator. Apple Silicon / CPU-only profiles MUST NOT
 # install this extra.
@@ -92,6 +101,9 @@ tags = ["cu118", "cu121"]
 default-tag = "cu121"
 
 [tool.modoforge.runtime.extras]
+cpu = ["onnxruntime-cpu"]
+apple-silicon = ["onnxruntime-cpu"]
+cu118 = ["onnxruntime-cu118"]
 cu121 = ["onnxruntime-cu121"]
 deepspeed = ["deepspeed"]
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install CosyVoice build helpers, whisper, and pinned CosyVoice + Matcha-TTS sources.
+# Install pinned CosyVoice + Matcha-TTS sources and validate build/onnxruntime setup.
 
 RUNTIME_PREPARE_SOURCES_PHASE=after-dependencies
 
@@ -16,10 +16,7 @@ runtime_prepare_sources() {
 runtime_install_extra_deps() {
   if installer_is_image_mode; then
     installer_require_cpp_compiler c++ || return $?
-  fi
-  installer_pip install "setuptools<81" || return $?
-  installer_pip install --no-build-isolation "openai-whisper==20231117" || return $?
-  if ! installer_is_image_mode; then
+  else
     local requirement
     requirement="$(installer_python "${RUNTIME_DEPS_HOOK_DIR}/check_onnxruntime.py" \
       "${RUNTIME_DIR}/pyproject.toml" ${RUNTIME_EXTRAS[@]+"${RUNTIME_EXTRAS[@]}"})" || return $?

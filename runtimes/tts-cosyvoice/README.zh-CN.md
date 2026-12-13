@@ -75,7 +75,7 @@ runtimes/tts-cosyvoice/scripts/install/install.sh deepspeed --cuda cu121
 
 [pyproject.toml](pyproject.toml) 中的 `[cosyvoice]` extra 精确 pin 了上游 [`FunAudioLLM/CosyVoice/requirements.txt`](https://github.com/FunAudioLLM/CosyVoice/blob/main/requirements.txt) 的推理子集：`torch==2.3.1`、`torchaudio==2.3.1`、`transformers==4.51.3`、`modelscope==1.20.0`、`HyperPyYAML==1.2.3`、`diffusers==0.29.0`、`lightning==2.2.4`、`onnxruntime==1.18.0`、`wetext==0.0.4`、`x-transformers==2.11.24` 等。上游 server/UI 包（`fastapi`、`gradio`、`uvicorn` 等）有意省略，因为此 runtime 只暴露 CLI。
 
-宿主机安装器和镜像 hook 会先安装 `setuptools<81`，再以非隔离构建方式安装 `openai-whisper==20231117`，使这个旧 sdist 使用仍提供 `pkg_resources` 的构建工具。
+`pyproject.toml` 固定使用支持标准 PEP 517 隔离构建的 `openai-whisper==20250625`，并声明 `setuptools<81` 以满足 `lightning==2.2.4` 与 `modelscope==1.20.0` 的运行时 `pkg_resources` 依赖，无需在安装 hook 中单独预装。
 
 可选 extras 也跟随上游：
 
