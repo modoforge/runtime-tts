@@ -2,11 +2,15 @@
 
 import json
 import sys
+from collections.abc import Mapping
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 from urllib.parse import urldefrag
 
-from pip._vendor.packaging.requirements import Requirement
+try:
+    from packaging.requirements import Requirement
+except ImportError:
+    from pip._vendor.packaging.requirements import Requirement
 
 try:
     import tomllib
@@ -14,7 +18,12 @@ except ImportError:
     from pip._vendor import tomli as tomllib
 
 
-def main(pyproject_path: str, extras: list[str]) -> int:
+def main(
+    pyproject_path: str,
+    extras: list[str],
+    *,
+    environment: Mapping[str, str] | None = None,
+) -> int:
     project = tomllib.loads(Path(pyproject_path).read_text(encoding="utf-8"))["project"]
     optional = project.get("optional-dependencies", {})
     declared = list(project["dependencies"])
@@ -23,7 +32,8 @@ def main(pyproject_path: str, extras: list[str]) -> int:
     requirements = [
         item
         for item in map(Requirement, declared)
-        if item.name == "onnxruntime-gpu" and (item.marker is None or item.marker.evaluate())
+        if item.name == "onnxruntime-gpu"
+        and (item.marker is None or item.marker.evaluate(environment))
     ]
     if not requirements:
         return 0

@@ -96,7 +96,7 @@ class IndexTTSProvider:
         text: str,
         output: Path,
         reference_audio: Path | None,
-        emotion: str | None,
+        emotion: str | None = None,
         engine_options: dict[str, Any] | None = None,
     ) -> None:
         if not text:

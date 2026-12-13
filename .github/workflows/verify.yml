@@ -15,5 +15,5 @@ jobs:
           python-version: '3.11'
       - uses: ./runtime-common/.github/actions/test-runtime-sources
         with:
-          test-layout: repository
+          test-layout: runtime
       - uses: ./runtime-common/.github/actions/verify-runtime-install

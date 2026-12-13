@@ -67,8 +67,8 @@ class F5TTSProvider:
         output: Path,
         reference_audio: Path | None,
         reference_text: str | None,
-        sample_rate: int | None,
-        speed: float | None,
+        sample_rate: int | None = None,
+        speed: float | None = None,
         engine_options: Mapping[str, Any] | None = None,
     ) -> None:
         if not text:
